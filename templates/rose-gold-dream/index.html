@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rose Gold Dream · New Year 2027 Wish Experience</title>
+
+  <!-- Fresh Cute Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Dancing+Script:wght@600;700&family=Mali:wght@400;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Top Aurora Scroll Progress -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- Twinkling Starfield + Burst Particles Canvas -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Floating Launched Wish Lanterns Layer -->
+  <div id="lanternSkyLayer" class="lantern-sky-layer" aria-hidden="true"></div>
+
+  <!-- ================= OPENING SCREEN: 3D GIFT BOX UNWRAP ================= -->
+  <section id="openingScreen" class="opening-screen">
+    <div class="gift-stage">
+      <span class="dream-pill">✦ ROSE GOLD DREAM · A MAGICAL NEW YEAR SURPRISE ✦</span>
+
+      <div id="giftBox" class="gift-box" role="button" tabindex="0" aria-label="Unwrap 2027 Gift Box">
+        <div class="gift-glow"></div>
+
+        <!-- Lid + Ribbon Bow -->
+        <div class="gift-lid">
+          <div class="bow-loop left"></div>
+          <div class="bow-loop right"></div>
+          <div class="bow-knot">♡</div>
+          <div class="lid-band"></div>
+        </div>
+
+        <!-- Box Base -->
+        <div class="gift-body">
+          <div class="body-ribbon-v"></div>
+          <div class="body-ribbon-h"></div>
+          <div class="gift-tag">2027 ✨</div>
+        </div>
+      </div>
+
+      <h1 class="opening-title">Welcome to <span>2027</span></h1>
+      <p class="opening-sub">Open your little world of wishes, memories and new beginnings</p>
+
+      <button id="openGiftBtn" class="dream-btn primary-dream">
+        <span>Untie Ribbon & Open</span> 🎀
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MAIN SCROLLABLE APP ================= -->
+  <div id="appShell" class="app-shell blurred-behind">
+
+    <!-- Floating Frosted Header -->
+    <header class="glass-header">
+      <div class="logo-chip">
+        <span class="moon-badge">🌙</span>
+        <span>Rose Gold Dream</span>
+      </div>
+
+      <div class="header-controls">
+        <button id="loveNotesBtn" class="mini-glass-btn rose-tint">
+          💌 Love Notes
+        </button>
+        <button id="miniMusicBtn" class="mini-glass-btn">
+          <span class="tape-ico">📼</span>
+          <span id="miniMusicLabel">Play Tape</span>
+        </button>
+        <button id="meteorBtn" class="mini-glass-btn gold-tint">
+          🌠 Star Shower
+        </button>
+      </div>
+    </header>
+
+    <main class="page-flow">
+
+      <!-- ===== SECTION 1: SNOWGLOBE HERO + COUNTDOWN + LANTERN LAUNCHER ===== -->
+      <section id="sec-home" class="page-section">
+        <div class="hero-grid">
+
+          <!-- Left: Interactive Crystal Snowglobe -->
+          <div class="glass-card snowglobe-card">
+            <span class="soft-badge badge-pink">🔮 SHAKEABLE LOVE GLOBE</span>
+
+            <div id="snowglobe" class="snowglobe-wrap" title="Tap to shake the snowglobe!">
+              <div class="globe-dome">
+                <img
+                  src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=85"
+                  alt="Our Romantic Photo"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=900&q=80';"
+                />
+                <div id="globeSnowLayer" class="globe-snow-layer"></div>
+                <div class="globe-shine"></div>
+              </div>
+              <div class="globe-base">
+                <span class="globe-plaque">Us • Forever 2027 ♡</span>
+              </div>
+            </div>
+
+            <h2 id="coupleTitle" class="script-heading">You & Me Under Every Sky</h2>
+            <p id="coupleSubtitle" class="diary-sub">Another year of cozy nights, silly smiles & endless love ✨</p>
+
+            <button id="shakeGlobeBtn" class="dream-btn soft-dream">
+              Shake Snowglobe ❄️💗
+            </button>
+          </div>
+
+          <!-- Right Column: Countdown + Love Clock + Lantern Launcher -->
+          <div class="hero-right-col">
+
+            <!-- 2027 Countdown Capsule -->
+            <div class="glass-card countdown-glass">
+              <div class="card-top-row">
+                <span class="soft-badge badge-gold">✨ 2027 STARLIGHT COUNTDOWN</span>
+                <button id="preview2027Btn" class="chip-btn">Celebrate Now 🎉</button>
+              </div>
+              <p id="cdStatus" class="status-line">Counting every dreamy second to 2027...</p>
+
+              <div class="capsule-row">
+                <div class="time-capsule c-peach">
+                  <strong id="cdDays">00</strong>
+                  <span>Days</span>
+                </div>
+                <div class="time-capsule c-pink">
+                  <strong id="cdHours">00</strong>
+                  <span>Hours</span>
+                </div>
+                <div class="time-capsule c-lav">
+                  <strong id="cdMins">00</strong>
+                  <span>Mins</span>
+                </div>
+                <div class="time-capsule c-sky">
+                  <strong id="cdSecs">00</strong>
+                  <span>Secs</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Love Heartbeat Counter -->
+            <div class="glass-card heartbeat-glass">
+              <div class="hb-left">
+                <span class="soft-badge badge-mint">💓 LOVE HEARTBEAT</span>
+                <div class="hb-numbers">
+                  <span id="togetherDays">0</span>
+                  <small>Days Together</small>
+                </div>
+                <div id="togetherClock" class="hb-clock">00h : 00m : 00s</div>
+                <p id="sinceLabel" class="diary-mini">Since our favorite chapter began in 2024 🌙</p>
+              </div>
+              <div class="beating-heart-fig" aria-hidden="true">💖</div>
+            </div>
+
+            <!-- Interactive Sky Lantern Wish Launcher -->
+            <div class="glass-card lantern-glass">
+              <span class="soft-badge badge-lav">🏮 LAUNCH A 2027 WISH LANTERN</span>
+              <h3 class="card-title">Send a Glowing Wish to the Sky</h3>
+
+              <form id="lanternForm" class="lantern-form">
+                <input id="lanternInput" type="text" placeholder="Type a cute 2027 wish..." maxlength="48" />
+                <button type="submit" class="dream-btn primary-dream small-dream">Release 🏮</button>
+              </form>
+
+              <div class="quick-wishes">
+                <button type="button" class="quick-wish-chip" data-wish="More cozy trips together ✈️">More trips ✈️</button>
+                <button type="button" class="quick-wish-chip" data-wish="Endless laughter & peace ✨">Endless smiles ✨</button>
+                <button type="button" class="quick-wish-chip" data-wish="1000+ warm hugs in 2027 🤗">1000+ hugs 🤗</button>
+                <button type="button" class="quick-wish-chip" data-wish="Forever us, always ♡">Forever us ♡</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="star-divider" aria-hidden="true"><span>✦</span><i></i><span>🌙</span><i></i><span>✦</span></div>
+
+      <!-- ===== SECTION 2: 3D FLIP ROMANTIC POSTCARDS ===== -->
+      <section id="sec-memories" class="page-section">
+        <div class="sec-head">
+          <span class="soft-badge badge-pink">📮 2026 POSTCARD GALLERY</span>
+          <h2>Romantic Moments We Kept</h2>
+          <p>Kisi bhi postcard par tap karo — card 3D flip hoke uski handwritten diary note dikhayega 💌</p>
+          <div id="memoryFilterBar" class="pill-tabs"></div>
+        </div>
+
+        <div id="memoriesGrid" class="postcard-grid"></div>
+      </section>
+
+      <div class="star-divider" aria-hidden="true"><span>🎀</span><i></i><span>💗</span><i></i><span>🎀</span></div>
+
+      <!-- ===== SECTION 3: UNROLLING RIBBON LOVE SCROLL ===== -->
+      <section id="sec-letter" class="page-section">
+        <div class="sec-head">
+          <span class="soft-badge badge-gold">📜 MAGICAL LOVE SCROLL</span>
+          <h2>A Soft Note for 2027</h2>
+          <p>Glowing heart ribbon par tap karke scroll unroll karo ✨</p>
+        </div>
+
+        <div class="scroll-stage">
+          <div id="scrollWrapper" class="scroll-wrapper">
+            <!-- Top Wooden/Pearl Scroll Rod -->
+            <div class="scroll-rod top-rod">
+              <span class="rod-cap left"></span>
+              <span class="rod-title">For My Favorite Person ♡</span>
+              <span class="rod-cap right"></span>
+            </div>
+
+            <!-- Unrolling Parchment Body -->
+            <div class="scroll-paper">
+              <div class="scroll-inner">
+                <div class="scroll-top-meta">
+                  <span class="scroll-salutation">My Dearest,</span>
+                  <img
+                    class="scroll-mini-gif"
+                    src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+                    alt="Cute Kiss Cat"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
+                <div id="letterContent" class="scroll-text"></div>
+                <div class="scroll-sign-row">
+                  <button id="rollBackBtn" class="chip-btn">Roll Back Scroll ↺</button>
+                  <p class="scroll-signature">Yours under every sky 🌙♡</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Clasp Button (visible when rolled up) -->
+            <button id="unrollBtn" class="scroll-clasp-btn" aria-label="Unroll Love Scroll">
+              <span class="clasp-ribbon">🎀</span>
+              <span class="clasp-label">Tap to Unroll</span>
+            </button>
+
+            <!-- Bottom Rod -->
+            <div class="scroll-rod bottom-rod">
+              <span class="rod-cap left"></span>
+              <span class="rod-cap right"></span>
+            </div>
+          </div>
+
+          <div class="cuddle-bar">
+            <button id="hugBtn" class="dream-btn primary-dream">
+              Send Warm Hug & Kisses 🤗💋
+            </button>
+            <div class="cuddle-counter">
+              Cuddles Sent: <strong id="hugCount">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="star-divider" aria-hidden="true"><span>📼</span><i></i><span>🎶</span><i></i><span>📼</span></div>
+
+      <!-- ===== SECTION 4: KAWAII PASTEL CASSETTE DECK ===== -->
+      <section id="sec-music" class="page-section">
+        <div class="sec-head">
+          <span class="soft-badge badge-lav">📼 2026 LOVE MIXTAPE</span>
+          <h2>Our Pastel Cassette Deck</h2>
+          <p>Play dabao aur tape reels ko romantic gaano ke saath ghumte dekho 🎧</p>
+        </div>
+
+        <div class="music-grid">
+          <!-- Cassette Deck Visual -->
+          <div class="glass-card cassette-card">
+            <div id="cassetteShell" class="cassette-shell">
+              <div class="cassette-screw tl"></div>
+              <div class="cassette-screw tr"></div>
+              <div class="cassette-screw bl"></div>
+              <div class="cassette-screw br"></div>
+
+              <div class="cassette-label">
+                <div class="label-stripe">
+                  <span>SIDE A • 2027 MIXTAPE</span>
+                  <span>♡ 90 MIN</span>
+                </div>
+                <div class="label-song-name" id="tapeLabelTitle">Press Play to Spin</div>
+
+                <!-- Tape Window with 2 Spinning Reels -->
+                <div class="tape-window">
+                  <div id="reelLeft" class="tape-reel">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <div class="tape-bridge">
+                    <div id="ledBars" class="led-bars">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div id="reelRight" class="tape-reel">
+                    <i></i><i></i><i></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cassette-bottom-trapezoid">
+                <span></span><span></span>
+              </div>
+            </div>
+
+            <div class="deck-meta">
+              <h3 id="nowPlayingTitle">Select a Track</h3>
+              <p id="nowPlayingArtist">Tap Play to start our mixtape</p>
+              <small id="audioError" class="audio-err hidden"></small>
+            </div>
+
+            <div class="seek-row">
+              <span id="currentTimeEl">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" />
+              <span id="durationEl">0:00</span>
+            </div>
+
+            <div class="deck-buttons">
+              <button id="prevTrackBtn" class="deck-btn" title="Previous">⏮</button>
+              <button id="playPauseBtn" class="deck-btn play-hero" title="Play / Pause">▶</button>
+              <button id="nextTrackBtn" class="deck-btn" title="Next">⏭</button>
+            </div>
+          </div>
+
+          <!-- Playlist Panel -->
+          <div class="glass-card playlist-glass">
+            <div class="pl-header">
+              <h3>Mixtape Sides 🎶</h3>
+              <div id="playlistTabs" class="pill-tabs left-align"></div>
+            </div>
+            <ul id="trackList" class="track-items"></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="star-divider" aria-hidden="true"><span>⭐</span><i></i><span>🫙</span><i></i><span>⭐</span></div>
+
+      <!-- ===== SECTION 5: GLOWING STAR JAR (2027 BUCKET LIST) ===== -->
+      <section id="sec-wishes" class="page-section">
+        <div class="sec-head">
+          <span class="soft-badge badge-mint">⭐ 2027 WISHING STAR JAR</span>
+          <h2>Our Glowing 2027 Bucket List</h2>
+          <p>Har wish add ya complete karne par jar ke andar naya glowing star chamkega ✨</p>
+        </div>
+
+        <div class="jar-layout">
+          <!-- Visual Glowing Star Jar -->
+          <div class="glass-card jar-visual-card">
+            <div class="jar-cork"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <div id="starJarVisual" class="jar-stars-inside"></div>
+              <div class="jar-shine"></div>
+            </div>
+            <p id="jarCountLabel" class="jar-caption">0 Stars Collected ✨</p>
+          </div>
+
+          <!-- Checklist Side -->
+          <div class="glass-card jar-list-card">
+            <div class="progress-header">
+              <div class="prog-track">
+                <div id="promiseBarFill" class="prog-fill"></div>
+              </div>
+              <span id="promiseProgress" class="soft-badge badge-mint">0 / 0 Done</span>
+            </div>
+
+            <form id="promiseForm" class="wish-add-form">
+              <input id="promiseInput" type="text" placeholder="Add a dreamy 2027 goal (e.g. Watch sunrise together)..." maxlength="80" required />
+              <button type="submit" class="dream-btn primary-dream small-dream">Add ⭐</button>
+            </form>
+
+            <ul id="promiseList" class="wish-checklist"></ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Glass Dock -->
+    <nav class="glass-dock" aria-label="Section Navigation">
+      <button class="dock-item active" data-target="sec-home"><span>🔮</span><b>Home</b></button>
+      <button class="dock-item" data-target="sec-memories"><span>📮</span><b>Memories</b></button>
+      <button class="dock-item" data-target="sec-letter"><span>📜</span><b>Scroll</b></button>
+      <button class="dock-item" data-target="sec-music"><span>📼</span><b>Mixtape</b></button>
+      <button class="dock-item" data-target="sec-wishes"><span>⭐</span><b>2027</b></button>
+    </nav>
+
+    <!-- Interactive Cute Sleepy Cat on Crescent Moon -->
+    <div class="mooncat-widget">
+      <div id="moonCatBubble" class="mooncat-bubble">Purr~ Tap me for starry love! 🌙</div>
+      <button id="moonCatBtn" class="mooncat-btn" aria-label="Pet sleepy moon cat" title="Pet the moon cat!">
+        <span class="crescent-moon"></span>
+        <span class="cat-figure">
+          <span class="cat-ear left"></span>
+          <span class="cat-ear right"></span>
+          <span class="cat-head">
+            <span class="cat-eye left"></span>
+            <span class="cat-eye right"></span>
+            <span class="cat-blush left"></span>
+            <span class="cat-blush right"></span>
+            <span class="cat-nose"></span>
+          </span>
+          <span class="cat-tail"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= ROMANTIC HUG & KISS GIF MODAL ================= -->
+  <div id="hugModal" class="hug-modal hidden" role="dialog" aria-modal="true">
+    <div class="hug-card">
+      <button id="hugModalClose" class="hug-close" aria-label="Close">✕</button>
+      <span class="soft-badge badge-pink">💞 WARM STARLIGHT HUG SENT!</span>
+
+      <div class="hug-frame">
+        <img id="hugGifImg" src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" alt="Cute Romantic Hug GIF" />
+
+        <!-- Pure CSS Animated Cuddling Cats Fallback -->
+        <div id="hugFallback" class="cats-fallback hidden" aria-hidden="true">
+          <span class="cf-heart f1">💖</span>
+          <span class="cf-heart f2">✨</span>
+          <span class="cf-heart f3">💗</span>
+          <div class="cuddle-cats">
+            <div class="cute-cat cat-peach">
+              <span class="ce l"></span><span class="ce r"></span>
+              <span class="cf-eye l"></span><span class="cf-eye r"></span>
+              <span class="cf-blush l"></span><span class="cf-blush r"></span>
+            </div>
+            <div class="cute-cat cat-cream">
+              <span class="ce l"></span><span class="ce r"></span>
+              <span class="cf-eye l"></span><span class="cf-eye r"></span>
+              <span class="cf-blush l"></span><span class="cf-blush r"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Wrapping You in the Coziest 2027 Hug ♡</h3>
+      <p class="hug-sub">Total cuddles delivered: <strong id="hugModalCount">1</strong></p>
+      <button id="hugAgainBtn" class="dream-btn soft-dream">Send Another Hug 💞</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

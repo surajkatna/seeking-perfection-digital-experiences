@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8e5e3">
+  <title>Create Your Little Surprise — Seeking Perfection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/personalizer.css">
+</head>
+<body class="personalizer-page">
+  <main class="builder-shell">
+    <a class="builder-back" href="../index.html">← Back to the little things</a>
+    <header class="builder-intro"><span class="builder-kicker">A LITTLE WORLD, MADE BY YOU</span><h1>Let's make something<br><em>they'll keep forever.</em></h1><p>Choose the feeling, find a design, then fill it with your favourite people and memories.</p></header>
+    <nav class="builder-progress" aria-label="Creation steps">
+      <div class="progress-line"><span id="progress-fill"></span></div>
+      <button class="progress-step active" data-step-dot="1"><i>01</i><span>The occasion</span></button>
+      <button class="progress-step" data-step-dot="2"><i>02</i><span>Pick a design</span></button>
+      <button class="progress-step" data-step-dot="3"><i>03</i><span>Make it yours</span></button>
+      <button class="progress-step" data-step-dot="4"><i>04</i><span>Your preview</span></button>
+    </nav>
+
+    <form id="experience-builder" novalidate>
+      <section class="builder-step active" data-step="1">
+        <div class="step-heading"><span>FIRST, THE FEELING</span><h2>What would you like<br>to <em>create today?</em></h2><p>Every lovely thing starts with a reason.</p></div>
+        <div class="occasion-options">
+          <button type="button" class="occasion-card" data-occasion="wishes"><span class="occasion-art wishes-art">✉<b>✦</b></span><strong>Wishes & Celebrations</strong><small>Birthday · Anniversary · Apology · New Year</small><span class="occasion-price">₹499 <small> fixed price</small></span><span class="occasion-select">Choose this feeling ↗</span></button>
+          <button type="button" class="occasion-card" data-occasion="proposal"><span class="occasion-art proposal-art">♡<b>✧</b></span><strong>A Proposal</strong><small>Ask the question in your own beautiful way</small><span class="occasion-price">₹999 <small> fixed price</small></span><span class="occasion-select">Choose this feeling ↗</span></button>
+          <button type="button" class="occasion-card" data-occasion="wedding"><span class="occasion-art wedding-art">❀<b>∞</b></span><strong>Wedding Invitation</strong><small>Share the beginning of your forever</small><span class="occasion-price">₹1,499 <small> fixed price</small></span><span class="occasion-select">Choose this feeling ↗</span></button>
+        </div>
+      </section>
+
+      <section class="builder-step" data-step="2">
+        <div class="step-heading"><span>THE DESIGN MAKES THE FIRST IMPRESSION</span><h2>Find the one that<br><em>feels just right.</em></h2><p id="template-count">Choose your favourite design.</p></div>
+        <div class="template-toolbar"><span id="template-counter"></span><span class="template-count-label">Explore the collection</span></div>
+        <div class="template-carousel" id="template-grid" aria-live="polite"></div>
+        <p class="template-note">Swipe or use the arrows to explore each design. Choose the one that feels like your story.</p>
+      </section>
+
+      <section class="builder-step" data-step="3">
+        <div class="step-heading"><span>THE LITTLE DETAILS THAT MAKE IT THEIRS</span><h2>Put your heart<br><em>into the details.</em></h2><p>Nothing here needs to be perfect. It just needs to be yours.</p></div>
+        <div class="personalize-layout">
+          <div class="personalize-form">
+            <div class="field-pair"><label id="your-name-label">Your name<input id="your-name" name="yourName" placeholder="The one sending this" required></label><label id="partner-name-label">Their name<input id="partner-name" name="partnerName" placeholder="The lucky person" required></label></div>
+            <div class="field-pair"><label>Email for order updates<input id="customer-email" name="customerEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Mobile number<input id="customer-phone" name="customerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" required></label></div>
+            <label id="occasion-date-field">Occasion date <input id="special-date" name="date" type="date"></label>
+            <div id="template-extra-fields" class="template-extra-fields" aria-live="polite"></div>
+            <label id="recipient-dob-field">Recipient date of birth <input id="recipient-dob" name="recipientDob" type="date"><small class="field-help">This becomes the private unlock password for Wishes and Proposal gifts (DDMMYYYY).</small></label>
+            <div id="wedding-public-note" class="wedding-public-note" hidden>Wedding invitations are public — guests can open the invitation directly without a password. ♡</div>
+            <label id="special-message-field">Your special message <textarea id="special-message" rows="4" placeholder="Write something only you could say..."></textarea></label>
+            <label id="secret-message-field">A little secret message <textarea id="secret-message" rows="3" placeholder="A hidden note, just for them..."></textarea></label>
+            <div class="upload-box memory-upload">
+              <label for="photo-upload"><span>♡ Add your memories</span><small>Choose up to 8 photos (JPG, PNG or WEBP). You can add more in another selection.</small></label>
+              <input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              <span id="photo-count" class="upload-status" aria-live="polite">No photos added yet</span>
+              <div id="photo-preview-list" class="photo-preview-list" aria-live="polite"></div>
+            </div>
+            <div class="upload-box song-upload">
+              <label for="music-upload"><span>♫ Add your song</span><small>Optional — choose MP3, WAV or M4A from your device.</small></label>
+              <input id="music-upload" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/*">
+              <span id="music-name" class="upload-status" aria-live="polite">No song selected</span>
+              <audio id="music-preview-player" class="music-preview-player" controls hidden></audio>
+              <button id="remove-music" class="upload-remove" type="button" hidden>Remove song</button>
+            </div>
+          </div>
+          <aside class="personalize-aside"><div class="keepsake-preview"><span>MADE WITH LOVE</span><div class="keepsake-heart">♡</div><strong id="live-names">Your name <em>&</em> Their name</strong><p id="live-message">Your little message will appear here…</p><small id="live-template">YOUR SELECTED DESIGN</small></div><p>You'll see a fuller summary before sending your order.</p></aside>
+        </div>
+      </section>
+
+      <section class="builder-step" data-step="4">
+        <div class="step-heading"><span>ONE LAST LOOK</span><h2>A little preview<br>of <em>your surprise.</em></h2><p>Check the details before you send your request.</p></div>
+        <div class="checkout-layout">
+          <div class="final-preview" id="final-preview"><span>YOUR LITTLE SURPRISE</span><div class="final-preview-art">♡</div><h3 id="final-title">A moment made for you</h3><p id="final-message">Your message will appear here.</p><small id="final-names">Your name · Their name</small></div>
+          <div class="checkout-card"><span class="checkout-kicker">YOUR CREATION</span><h3 id="summary-category">Wishes & Celebrations</h3><div class="summary-row"><span>Design</span><b id="summary-template">Not selected</b></div><div class="summary-row"><span>Personalised for</span><b id="summary-names">Not added</b></div><div class="summary-row"><span>Photos</span><b id="summary-photos">0 added</b></div><div class="summary-row"><span>Music</span><b id="summary-music">Not selected</b></div><div class="summary-row" id="summary-details-row" hidden><span>Extra details</span><b id="summary-details"></b></div><div class="summary-row"><span>Link access</span><b id="summary-access">Recipient DOB password</b></div><div class="summary-total"><span>Collection price</span><strong id="summary-price">₹499</strong></div>
+<button class="btn btn-primary submit-order" type="submit">Continue to secure payment ↗</button><small class="checkout-disclaimer">After verified payment, your gift link will be generated automatically and shown here. No customer dashboard or manual delivery.</small>
+          </div>
+        </div>
+      </section>
+      <div class="builder-controls"><button type="button" class="builder-prev" id="builder-prev" hidden>← Go back</button><span id="step-hint">Choose the kind of surprise you want to make.</span><button type="button" class="builder-next" id="builder-next" disabled>Continue <span>→</span></button></div>
+      <div id="builder-status" role="status" aria-live="polite"></div>
+    </form>
+    <footer class="builder-footer">A LITTLE THOUGHT. A LOT OF LOVE. <span>✿</span> SEEKING PERFECTION</footer>
+  </main>
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><script type="module" src="../js/order.js"></script><script src="../js/template-previews.js"></script><script src="../js/romantic-transition.js"></script>
+</body></html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj & Radhika — Royal Wedding Invitation | 4 November 2027</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Full-Screen FX Canvas (Marigold Cannons + Stardust Cursor Trail) -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Golden Silk Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar">
+      <span class="scroll-diamond"></span>
+    </div>
+  </div>
+
+  <!-- Right-Edge Royal Diamond Navigation Rail -->
+  <nav class="diamond-nav" id="diamondNav" aria-label="Section Navigation">
+    <button class="nav-dot active" data-target="hero" data-label="Welcome" aria-label="Welcome"></button>
+    <button class="nav-dot" data-target="couple" data-label="The Couple" aria-label="Meet The Couple"></button>
+    <button class="nav-dot" data-target="save-date" data-label="Save The Date" aria-label="Save The Date"></button>
+    <button class="nav-dot" data-target="memories" data-label="Memories" aria-label="Photo Memories"></button>
+    <button class="nav-dot" data-target="itinerary" data-label="Itinerary" aria-label="Royal Itinerary"></button>
+    <button class="nav-dot" data-target="rsvp" data-label="RSVP & Wishes" aria-label="RSVP and Wishes"></button>
+  </nav>
+
+  <!-- Floating Controls (Marigold Shower + Music Equalizer) -->
+  <div class="floating-controls" id="floatingControls">
+    <button class="float-btn" id="marigoldFab" title="Trigger Marigold Shower" aria-label="Trigger Marigold Shower">
+      <span class="fab-icon">🌼</span>
+    </button>
+    <button class="float-btn music-btn" id="musicToggle" title="Toggle Wedding Music" aria-label="Toggle Wedding Music">
+      <span class="eq-bars" id="eqBars">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SECTION 0: FULL-SCREEN 3D WAX-SEAL ENVELOPE SPLASH
+  ========================================================== -->
+  <section class="envelope-splash" id="envelopeSplash" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-scene" id="envelopeScene">
+      <!-- Relief Floral Corner Ornaments -->
+      <svg class="corner-ornament tl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M10,110 C10,50 50,10 110,10 M22,110 C22,60 60,22 110,22 M36,36 Q55,16 74,36 Q55,56 36,36 Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="55" cy="36" r="4" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament tr" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M10,110 C10,50 50,10 110,10 M22,110 C22,60 60,22 110,22 M36,36 Q55,16 74,36 Q55,56 36,36 Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="55" cy="36" r="4" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament bl" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M10,110 C10,50 50,10 110,10 M22,110 C22,60 60,22 110,22 M36,36 Q55,16 74,36 Q55,56 36,36 Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="55" cy="36" r="4" fill="currentColor" />
+      </svg>
+      <svg class="corner-ornament br" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M10,110 C10,50 50,10 110,10 M22,110 C22,60 60,22 110,22 M36,36 Q55,16 74,36 Q55,56 36,36 Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="55" cy="36" r="4" fill="currentColor" />
+      </svg>
+
+      <!-- Golden Seam Light Aura -->
+      <div class="envelope-aura"></div>
+
+      <!-- Top Envelope Flap -->
+      <div class="envelope-flap" id="envelopeFlap"></div>
+
+      <!-- Bottom Envelope Pocket -->
+      <div class="envelope-pocket">
+        <div class="shloka-block">
+          <p class="tap-hint">TAP THE SEAL TO OPEN</p>
+          <div class="ornate-divider">✦ ❖ ✦</div>
+          <h1 class="devanagari-title">शुभ विवाह</h1>
+          <p class="devanagari-shloka">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+          </p>
+          <p class="envelope-names">Suraj & Radhika · 4 November 2027</p>
+        </div>
+      </div>
+
+      <!-- 3D Crimson Ganesha Wax Seal Button -->
+      <button class="wax-seal-btn" id="waxSealBtn" aria-label="Open Royal Wedding Invitation">
+        <span class="seal-ripple"></span>
+        <span class="seal-rim">
+          <svg class="ganesha-emblem" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldEmboss" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF2C2" />
+                <stop offset="50%" stop-color="#D9A84E" />
+                <stop offset="100%" stop-color="#8C5D18" />
+              </linearGradient>
+            </defs>
+            <!-- Stylized Ornamental Ganesha / Auspicious Crest -->
+            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#goldEmboss)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M50 18 C43 18 39 23 41 28 C33 30 27 37 29 46 C30 52 36 55 41 53 C41 62 47 68 56 68 C61 68 64 64 63 60 C62 57 58 56 56 59 C54 61 52 60 51 57 C50 53 53 49 58 49 C65 49 71 45 71 38 C71 31 64 26 57 27 C59 22 55 18 50 18 Z" fill="url(#goldEmboss)" />
+            <path d="M34 74 Q50 84 66 74" fill="none" stroke="url(#goldEmboss)" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="50" cy="24" r="2.2" fill="#6E1118" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN FULL-SCREEN INVITATION CONTENT
+  ========================================================== -->
+  <main class="main-site" id="mainSite">
+
+    <!-- SECTION 1: FULL-BLEED MANDAP HERO & MANUAL GOLDEN SCROLL -->
+    <section class="hero-section" id="hero">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1920&q=85"
+          alt="Royal Indian Wedding Mandap"
+          class="hero-bg-img"
+        />
+        <div class="hero-overlay"></div>
+        <!-- Decorative Royal Arch -->
+        <svg class="hero-arch" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L1440,0 L1440,85 Q1220,30 1020,85 Q720,160 420,85 Q220,30 0,85 Z" fill="rgba(54, 8, 16, 0.72)" />
+          <path d="M0,85 Q220,30 420,85 Q720,160 1020,85 Q1220,30 1440,85" fill="none" stroke="#E5C17B" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="hero-content reveal">
+        <p class="hero-blessing">|| श्री गणेशाय नमः ||</p>
+        <p class="hero-kicker">WITH THE BLESSINGS OF OUR ELDERS</p>
+        <h2 class="couple-script">Suraj <span>&</span> Radhika</h2>
+        <p class="hero-date-pill">THURSDAY · 4 NOVEMBER 2027 · JAIPUR</p>
+      </div>
+
+      <!-- Manual Interactive Golden Parchment Scroll (Starts Closed) -->
+      <div class="scroll-stage reveal">
+        <div class="royal-scroll" id="royalScroll" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle Royal Invitation Scroll">
+          <!-- Top Roller -->
+          <div class="scroll-roller top-roller">
+            <span class="roller-cap left"></span>
+            <span class="roller-rod"></span>
+            <span class="roller-cap right"></span>
+          </div>
+
+          <!-- Unrolling Parchment Body -->
+          <div class="scroll-parchment" id="scrollParchment">
+            <div class="parchment-inner">
+              <div class="parchment-crest">❖ ROYAL INVITATION ❖</div>
+              <h3>Together With Their Families</h3>
+              <p class="parchment-copy">
+                Request the honour of your gracious presence and blessings as
+                <strong>Suraj</strong> and <strong>Radhika</strong> unite in the sacred bond of marriage.
+                Join us for three days of music, traditions, laughter, and royal hospitality beneath the autumn skies of Jaipur.
+              </p>
+              <div class="parchment-meta">
+                <div>
+                  <span class="meta-label">DATE</span>
+                  <span class="meta-val">4 November 2027</span>
+                </div>
+                <div>
+                  <span class="meta-label">MUHURAT</span>
+                  <span class="meta-val">6:00 PM IST</span>
+                </div>
+                <div>
+                  <span class="meta-label">VENUE</span>
+                  <span class="meta-val">Rambagh Heritage Courtyard</span>
+                </div>
+              </div>
+              <p class="parchment-quote">“Two souls, one sacred promise — forever begins here.”</p>
+            </div>
+          </div>
+
+          <!-- Bottom Roller -->
+          <div class="scroll-roller bottom-roller">
+            <span class="roller-cap left"></span>
+            <span class="roller-rod"></span>
+            <span class="roller-cap right"></span>
+          </div>
+        </div>
+
+        <button class="scroll-cue-btn" id="scrollCueBtn" type="button">
+          <span id="scrollCueText">Tap to Unroll the Royal Scroll</span>
+          <span class="cue-arrow" id="scrollCueArrow">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MEET THE COUPLE (SWAYING LANTERNS + KUNDAN MEDALLIONS) -->
+    <section class="couple-section" id="couple">
+      <!-- Swaying Hanging Brass Lanterns -->
+      <div class="lantern lantern-left" aria-hidden="true">
+        <div class="lantern-chain"></div>
+        <div class="lantern-body">
+          <div class="lantern-glow"></div>
+        </div>
+      </div>
+      <div class="lantern lantern-right" aria-hidden="true">
+        <div class="lantern-chain"></div>
+        <div class="lantern-body">
+          <div class="lantern-glow"></div>
+        </div>
+      </div>
+
+      <div class="section-header reveal">
+        <span class="section-script">Destined Together</span>
+        <h2 class="section-title">Meet The Couple</h2>
+        <p class="section-subtitle">Two hearts, one timeless journey — united by love and family traditions.</p>
+      </div>
+
+      <div class="couple-grid">
+        <!-- Groom Card -->
+        <article class="person-card reveal">
+          <div class="kundan-frame">
+            <svg class="kundan-ring" viewBox="0 0 320 320" aria-hidden="true">
+              <defs>
+                <linearGradient id="kundanGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF0BC" />
+                  <stop offset="50%" stop-color="#D4A243" />
+                  <stop offset="100%" stop-color="#8B5A12" />
+                </linearGradient>
+              </defs>
+              <circle cx="160" cy="160" r="146" fill="none" stroke="url(#kundanGold1)" stroke-width="3" stroke-dasharray="6 6" />
+              <circle cx="160" cy="160" r="134" fill="none" stroke="url(#kundanGold1)" stroke-width="6" />
+              <g fill="#FFF9E6" stroke="#C59333" stroke-width="1.5">
+                <polygon points="160,6 168,20 160,30 152,20" />
+                <polygon points="160,314 168,300 160,290 152,300" />
+                <polygon points="6,160 20,152 30,160 20,168" />
+                <polygon points="314,160 300,152 290,160 300,168" />
+                <polygon points="51,51 64,57 67,67 57,64" />
+                <polygon points="269,51 256,57 253,67 263,64" />
+                <polygon points="51,269 64,263 67,253 57,256" />
+                <polygon points="269,269 256,263 253,253 263,256" />
+              </g>
+            </svg>
+            <div class="portrait-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=800&q=85"
+                alt="Suraj — The Groom"
+              />
+            </div>
+          </div>
+          <span class="person-role">THE GROOM</span>
+          <h3 class="person-name">Suraj Sharma</h3>
+          <p class="person-parents">Son of Mr. Rajesh Sharma & Mrs. Sunita Sharma</p>
+          <p class="person-bio">Warm-hearted, spirited, and always the first to light up a celebration with laughter.</p>
+        </article>
+
+        <!-- Center Heart Crest -->
+        <div class="couple-ampersand reveal" aria-hidden="true">
+          <span class="amp-line"></span>
+          <span class="amp-symbol">&</span>
+          <span class="amp-line"></span>
+        </div>
+
+        <!-- Bride Card -->
+        <article class="person-card reveal">
+          <div class="kundan-frame">
+            <svg class="kundan-ring reverse" viewBox="0 0 320 320" aria-hidden="true">
+              <circle cx="160" cy="160" r="146" fill="none" stroke="url(#kundanGold1)" stroke-width="3" stroke-dasharray="6 6" />
+              <circle cx="160" cy="160" r="134" fill="none" stroke="url(#kundanGold1)" stroke-width="6" />
+              <g fill="#FFF9E6" stroke="#C59333" stroke-width="1.5">
+                <polygon points="160,6 168,20 160,30 152,20" />
+                <polygon points="160,314 168,300 160,290 152,300" />
+                <polygon points="6,160 20,152 30,160 20,168" />
+                <polygon points="314,160 300,152 290,160 300,168" />
+                <polygon points="51,51 64,57 67,67 57,64" />
+                <polygon points="269,51 256,57 253,67 263,64" />
+                <polygon points="51,269 64,263 67,253 57,256" />
+                <polygon points="269,269 256,263 253,253 263,256" />
+              </g>
+            </svg>
+            <div class="portrait-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=85"
+                alt="Radhika — The Bride"
+              />
+            </div>
+          </div>
+          <span class="person-role">THE BRIDE</span>
+          <h3 class="person-name">Radhika Verma</h3>
+          <p class="person-parents">Daughter of Mr. Mahesh Verma & Mrs. Kavita Verma</p>
+          <p class="person-bio">Graceful, creative, and effortlessly turning every ordinary moment into a cherished memory.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL-BLEED SAVE THE DATE (PULL SEAL + MARIGOLD CANNON + COUNTDOWN) -->
+    <section class="save-date-section" id="save-date">
+      <div class="torn-edge torn-top" aria-hidden="true"></div>
+
+      <div class="save-date-inner">
+        <div class="section-header light reveal">
+          <span class="section-script gold">Mark Your Calendar</span>
+          <h2 class="section-title">Save The Date</h2>
+          <p class="section-subtitle">
+            Behind this royal seal lies the day our forever begins.<br />
+            Pull down or tap the seal to reveal our wedding date & trigger the celebration.
+          </p>
+        </div>
+
+        <!-- Pull-Down Royal Card -->
+        <div class="date-reveal-card reveal" id="dateRevealCard">
+          <!-- Underneath Revealed Countdown Layer -->
+          <div class="date-revealed-layer">
+            <p class="revealed-tag">SHUBH VIVAH CELEBRATION</p>
+            <h3 class="revealed-date">4 November 2027</h3>
+            <p class="revealed-sub">Thursday · 6:00 PM IST · Rambagh Heritage Courtyard, Jaipur</p>
+
+            <div class="countdown-grid" id="countdownGrid">
+              <div class="cd-box"><span id="cdDays">000</span><small>Days</small></div>
+              <div class="cd-box"><span id="cdHours">00</span><small>Hours</small></div>
+              <div class="cd-box"><span id="cdMins">00</span><small>Minutes</small></div>
+              <div class="cd-box"><span id="cdSecs">00</span><small>Seconds</small></div>
+            </div>
+
+            <div class="revealed-actions">
+              <button class="royal-btn primary" id="downloadIcsBtn" type="button">
+                📅 Add to Calendar (.ics)
+              </button>
+              <button class="royal-btn outline" id="replayShowerBtn" type="button">
+                🌼 Replay Marigold Shower
+              </button>
+            </div>
+          </div>
+
+          <!-- Draggable Cream Curtain Cover -->
+          <div class="pull-cover" id="pullCover">
+            <div class="pull-border">
+              <div class="pull-track-line"></div>
+              <div class="pull-seal-handle" id="pullSealHandle" role="button" tabindex="0" aria-label="Pull down or click to reveal wedding date">
+                <span>PULL</span>
+              </div>
+              <p class="pull-instruction">PULL DOWN OR TAP TO REVEAL</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="torn-edge torn-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- SECTION 4: PHOTO MEMORIES (FAIRY LIGHTS + HALF-SCREEN HOVER CINEMA STAGE + LIGHTBOX) -->
+    <section class="memories-section" id="memories">
+      <div class="section-header reveal">
+        <span class="section-script">Captured Moments</span>
+        <h2 class="section-title">Photo Memories</h2>
+        <p class="section-subtitle">
+          Hover over any Polaroid to play it in our Royal Half-Screen Cinema, or click to view full-screen.
+        </p>
+      </div>
+
+      <!-- Twinkling Fairy-Light Wire -->
+      <div class="fairy-wire" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,18 Q360,72 720,26 T1440,20" fill="none" stroke="#8C6D46" stroke-width="2" />
+        </svg>
+        <div class="fairy-bulbs" id="fairyBulbs"></div>
+      </div>
+
+      <!-- 6 Responsive Tilted Polaroid Cards -->
+      <div class="polaroid-grid" id="polaroidGrid">
+        <figure class="polaroid-card tilt-1 reveal" data-index="0"
+          data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1400&q=85"
+          data-title="Golden Hour Promise"
+          data-caption="Where every quiet smile spoke a thousand vows."
+          data-tag="Pre-Wedding · Udaipur">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80" alt="Golden Hour Promise" loading="lazy" />
+          </div>
+          <figcaption>Golden Hour Promise</figcaption>
+        </figure>
+
+        <figure class="polaroid-card tilt-2 reveal" data-index="1"
+          data-src="https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=1400&q=85"
+          data-title="Stolen Royal Glances"
+          data-caption="Beneath warm chandeliers and heirloom arches."
+          data-tag="Engagement · Jaipur">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=900&q=80" alt="Stolen Royal Glances" loading="lazy" />
+          </div>
+          <figcaption>Stolen Royal Glances</figcaption>
+        </figure>
+
+        <figure class="polaroid-card tilt-3 reveal" data-index="2"
+          data-src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1400&q=85"
+          data-title="Mehendi & Laughter"
+          data-caption="Henna hues, folk songs, and endless blessings."
+          data-tag="Festivities · Courtyard">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=80" alt="Mehendi and Laughter" loading="lazy" />
+          </div>
+          <figcaption>Mehendi & Laughter</figcaption>
+        </figure>
+
+        <figure class="polaroid-card tilt-4 reveal" data-index="3"
+          data-src="https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=1400&q=85"
+          data-title="Hand in Hand"
+          data-caption="Walking into every tomorrow side by side."
+          data-tag="Couple Portrait">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=900&q=80" alt="Hand in Hand" loading="lazy" />
+          </div>
+          <figcaption>Hand in Hand</figcaption>
+        </figure>
+
+        <figure class="polaroid-card tilt-5 reveal" data-index="4"
+          data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85"
+          data-title="Starlit Sangeet"
+          data-caption="Dancing under fairy lights till the music fades."
+          data-tag="Celebration Night">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Starlit Sangeet" loading="lazy" />
+          </div>
+          <figcaption>Starlit Sangeet</figcaption>
+        </figure>
+
+        <figure class="polaroid-card tilt-6 reveal" data-index="5"
+          data-src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85"
+          data-title="Sacred Mandap Vows"
+          data-caption="Seven promises woven into one eternal story."
+          data-tag="Shubh Vivah">
+          <span class="pin-clip"></span>
+          <div class="polaroid-img-wrap">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80" alt="Sacred Mandap Vows" loading="lazy" />
+          </div>
+          <figcaption>Sacred Mandap Vows</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Half-Screen Hover Cinema Stage (Non-blocking pointer-events: none) -->
+    <div class="hover-cinema dock-top" id="hoverCinema" aria-hidden="true">
+      <div class="cinema-frame">
+        <div class="cinema-stage">
+          <div class="cinema-layer" id="cinemaLayerA"><img src="" alt="" /></div>
+          <div class="cinema-layer" id="cinemaLayerB"><img src="" alt="" /></div>
+          <div class="cinema-shimmer" id="cinemaShimmer"></div>
+          <span class="cinema-badge" id="cinemaBadge">NOW PLAYING · 1 / 6</span>
+        </div>
+        <div class="cinema-velvet-bar">
+          <div class="cinema-meta">
+            <span class="cinema-tag" id="cinemaTag">Pre-Wedding</span>
+            <h4 class="cinema-title" id="cinemaTitle">Golden Hour Promise</h4>
+            <p class="cinema-caption" id="cinemaCaption">Where every quiet smile spoke a thousand vows.</p>
+          </div>
+          <div class="cinema-right">
+            <div class="cinema-dots" id="cinemaDots">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="cinema-progress-track">
+              <div class="cinema-progress-fill" id="cinemaProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Full Screen Photo Viewer">
+      <button class="lb-close" id="lbClose" aria-label="Close Viewer">×</button>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous Photo">❮</button>
+      <figure class="lb-content">
+        <img id="lbImg" src="" alt="" />
+        <figcaption>
+          <strong id="lbTitle"></strong>
+          <span id="lbCaption"></span>
+        </figcaption>
+      </figure>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next Photo">❯</button>
+    </div>
+
+  <!-- SECTION 5: INTERACTIVE ROYAL ITINERARY (DAY FILTER + 3D FLIP ARCH CARDS) -->
+    <section class="itinerary-section" id="itinerary">
+      <div class="section-header reveal">
+        <span class="section-script">Wedding Festivities</span>
+        <h2 class="section-title">Royal Itinerary</h2>
+        <p class="section-subtitle">
+          Filter by day, explore dress-code palettes, or flip any royal arch card for the full ritual timeline.
+        </p>
+      </div>
+
+      <!-- Sliding Day Filter Bar -->
+      <div class="day-filter-bar reveal" id="dayFilterBar" role="tablist" aria-label="Filter wedding events by day">
+        <span class="day-filter-slider" id="dayFilterSlider" aria-hidden="true"></span>
+        <button class="day-tab active" data-day="all" role="tab" aria-selected="true" type="button">All Days</button>
+        <button class="day-tab" data-day="day1" role="tab" aria-selected="false" type="button">Day 1 · 3 Nov</button>
+        <button class="day-tab" data-day="day2" role="tab" aria-selected="false" type="button">Day 2 · 4 Nov</button>
+        <button class="day-tab" data-day="day3" role="tab" aria-selected="false" type="button">Day 3 · 5 Nov</button>
+      </div>
+
+      <!-- 3D Flip Arch Cards Grid -->
+      <div class="itinerary-grid" id="itineraryGrid">
+        <!-- Event 1: Haldi & Mehendi -->
+        <article class="flip-card reveal" data-day="day1" data-accent="#F2C94C">
+          <div class="flip-card-inner">
+            <!-- FRONT -->
+            <div class="arch-card flip-face flip-front">
+              <div class="arch-top-pill">3 NOV 2027 · 11:00 AM</div>
+              <div class="event-icon floating-emblem">🌼</div>
+              <h3>Haldi & Mehendi</h3>
+              <p class="event-venue">Surya Bagh Lawns, Rambagh Heritage</p>
+              <p class="event-desc">Marigold showers, turmeric blessings, live dholak folk melodies, and artisan henna stalls.</p>
+
+              <div class="swatch-block">
+                <span class="swatch-label">Tap Dress Palette:</span>
+                <div class="swatches">
+                  <button class="swatch active" data-color="#F2C94C" data-note="Mustard yellow kurtas, lehengas, or floral linen." style="--sw:#F2C94C" aria-label="Mustard Yellow" type="button"></button>
+                  <button class="swatch" data-color="#6FCF97" data-note="Pistachio green sarees or pastel Nehru jackets." style="--sw:#6FCF97" aria-label="Pistachio Green" type="button"></button>
+                  <button class="swatch" data-color="#F2994A" data-note="Warm marigold accents & comfy juttis for the lawn." style="--sw:#F2994A" aria-label="Marigold Orange" type="button"></button>
+                </div>
+                <p class="swatch-note">Mustard yellow kurtas, lehengas, or floral linen.</p>
+              </div>
+
+              <button class="flip-trigger-btn" type="button">✦ View Rituals & Flip ↻</button>
+            </div>
+
+            <!-- BACK -->
+            <div class="arch-card flip-face flip-back">
+              <div class="arch-top-pill gold-pill">RITUAL SCHEDULE</div>
+              <h3>Haldi & Mehendi Flow</h3>
+              <ul class="ritual-timeline">
+                <li><span>11:00 AM</span>Welcome Thandai & Floral Tika</li>
+                <li><span>11:45 AM</span>Sacred Haldi & Phoolon Ki Holi</li>
+                <li><span>1:30 PM</span>Rajasthani Chaat & Henna Lounge</li>
+              </ul>
+              <p class="vibe-tag">🎵 Vibe: Live Dholak, Rajasthani Folk & Lawn Games</p>
+
+              <div class="back-actions">
+                <button class="mini-action-btn event-ics-btn"
+                  data-title="Suraj & Radhika — Haldi & Mehendi"
+                  data-start="20271103T053000Z"
+                  data-end="20271103T103000Z"
+                  data-loc="Surya Bagh Lawns, Rambagh Heritage Courtyard, Jaipur"
+                  type="button">📅 Save Event</button>
+                <button class="mini-action-btn copy-addr-btn"
+                  data-address="Surya Bagh Lawns, Rambagh Heritage Courtyard, Bhawani Singh Rd, Jaipur 302005"
+                  type="button">📍 Copy Venue</button>
+              </div>
+              <button class="flip-trigger-btn back-flip" type="button">↺ Flip to Front</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 2: Royal Sangeet -->
+        <article class="flip-card reveal" data-day="day1" data-accent="#3B4CCA">
+          <div class="flip-card-inner">
+            <!-- FRONT -->
+            <div class="arch-card flip-face flip-front">
+              <div class="arch-top-pill">3 NOV 2027 · 7:30 PM</div>
+              <div class="event-icon floating-emblem">🎶</div>
+              <h3>Royal Sangeet Night</h3>
+              <p class="event-venue">Sheesh Mahal Ballroom, Jaipur</p>
+              <p class="event-desc">Choreographed family performances, Sufi fusion vocals, cocktails, and chandelier-lit dancing.</p>
+
+              <div class="swatch-block">
+                <span class="swatch-label">Tap Dress Palette:</span>
+                <div class="swatches">
+                  <button class="swatch active" data-color="#1E2952" data-note="Midnight navy velvet bandhgalas & sequined gowns." style="--sw:#1E2952" aria-label="Midnight Navy" type="button"></button>
+                  <button class="swatch" data-color="#196F56" data-note="Emerald jewel tones with statement kundan earrings." style="--sw:#196F56" aria-label="Emerald" type="button"></button>
+                  <button class="swatch" data-color="#D4AF37" data-note="Champagne gold shimmer & block heels for dancing." style="--sw:#D4AF37" aria-label="Champagne Gold" type="button"></button>
+                </div>
+                <p class="swatch-note">Midnight navy velvet bandhgalas & sequined gowns.</p>
+              </div>
+
+              <button class="flip-trigger-btn" type="button">✦ View Rituals & Flip ↻</button>
+            </div>
+
+            <!-- BACK -->
+            <div class="arch-card flip-face flip-back">
+              <div class="arch-top-pill gold-pill">EVENING SCHEDULE</div>
+              <h3>Sangeet Night Flow</h3>
+              <ul class="ritual-timeline">
+                <li><span>7:30 PM</span>Red Carpet & Signature Mocktails</li>
+                <li><span>8:30 PM</span>Couple Grand Entry & Ring Toast</li>
+                <li><span>9:30 PM</span>Family Performances & DJ Afterparty</li>
+              </ul>
+              <p class="vibe-tag">🎵 Vibe: Sufi Unplugged → Bollywood Dance Floor</p>
+
+              <div class="back-actions">
+                <button class="mini-action-btn event-ics-btn"
+                  data-title="Suraj & Radhika — Royal Sangeet Night"
+                  data-start="20271103T140000Z"
+                  data-end="20271103T183000Z"
+                  data-loc="Sheesh Mahal Ballroom, Rambagh Heritage Courtyard, Jaipur"
+                  type="button">📅 Save Event</button>
+                <button class="mini-action-btn copy-addr-btn"
+                  data-address="Sheesh Mahal Ballroom, Rambagh Heritage Courtyard, Bhawani Singh Rd, Jaipur 302005"
+                  type="button">📍 Copy Venue</button>
+              </div>
+              <button class="flip-trigger-btn back-flip" type="button">↺ Flip to Front</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 3: Shubh Vivah (Featured) -->
+        <article class="flip-card featured-wrap reveal" data-day="day2" data-accent="#8B1E2B">
+          <div class="flip-card-inner">
+            <!-- FRONT -->
+            <div class="arch-card featured flip-face flip-front">
+              <div class="arch-top-pill">4 NOV 2027 · 6:00 PM</div>
+              <div class="event-icon floating-emblem">🪔</div>
+              <h3>Shubh Vivah</h3>
+              <p class="event-venue">Main Courtyard Mandap, Jaipur</p>
+              <p class="event-desc">Grand Baraat welcome, firework-lit Varmala, and sacred Pheras around the holy wedding fire.</p>
+
+              <div class="swatch-block">
+                <span class="swatch-label">Tap Dress Palette:</span>
+                <div class="swatches">
+                  <button class="swatch active" data-color="#8B1E2B" data-note="Royal crimson, sindoori red, or Banarasi silk drapes." style="--sw:#8B1E2B" aria-label="Royal Crimson" type="button"></button>
+                  <button class="swatch" data-color="#E8D7B9" data-note="Ivory & antique gold sherwanis or embroidered sarees." style="--sw:#E8D7B9" aria-label="Ivory Gold" type="button"></button>
+                  <button class="swatch" data-color="#C86D85" data-note="Rosewood pink ethnic wear & shawls for evening breeze." style="--sw:#C86D85" aria-label="Rosewood" type="button"></button>
+                </div>
+                <p class="swatch-note">Royal crimson, sindoori red, or Banarasi silk drapes.</p>
+              </div>
+
+              <button class="flip-trigger-btn" type="button">✦ View Rituals & Flip ↻</button>
+            </div>
+
+            <!-- BACK -->
+            <div class="arch-card featured flip-face flip-back">
+              <div class="arch-top-pill gold-pill">MUHURAT TIMELINE</div>
+              <h3>Shubh Vivah Flow</h3>
+              <ul class="ritual-timeline">
+                <li><span>6:00 PM</span>Royal Baraat & Milni Welcome</li>
+                <li><span>7:30 PM</span>Varmala Under Cold-Spark Fireworks</li>
+                <li><span>8:45 PM</span>Sacred Pheras & Royal Feast</li>
+              </ul>
+              <p class="vibe-tag">🎵 Vibe: Live Shehnai, Nagada & Vedic Chants</p>
+
+              <div class="back-actions">
+                <button class="mini-action-btn event-ics-btn"
+                  data-title="Suraj & Radhika — Shubh Vivah"
+                  data-start="20271104T123000Z"
+                  data-end="20271104T183000Z"
+                  data-loc="Main Courtyard Mandap, Rambagh Heritage Courtyard, Jaipur"
+                  type="button">📅 Save Event</button>
+                <button class="mini-action-btn copy-addr-btn"
+                  data-address="Main Courtyard Mandap, Rambagh Heritage Courtyard, Bhawani Singh Rd, Jaipur 302005"
+                  type="button">📍 Copy Venue</button>
+              </div>
+              <button class="flip-trigger-btn back-flip" type="button">↺ Flip to Front</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 4: Grand Reception -->
+        <article class="flip-card reveal" data-day="day3" data-accent="#C9963B">
+          <div class="flip-card-inner">
+            <!-- FRONT -->
+            <div class="arch-card flip-face flip-front">
+              <div class="arch-top-pill">5 NOV 2027 · 7:00 PM</div>
+              <div class="event-icon floating-emblem">🥂</div>
+              <h3>Grand Reception</h3>
+              <p class="event-venue">Darbar Pavilion & Terrace, Jaipur</p>
+              <p class="event-desc">An intimate candlelit royal banquet celebrating the newlyweds with live sitar & heritage cuisine.</p>
+
+              <div class="swatch-block">
+                <span class="swatch-label">Tap Dress Palette:</span>
+                <div class="swatches">
+                  <button class="swatch active" data-color="#C9963B" data-note="Antique gold, bronze tuxedos, or organza sarees." style="--sw:#C9963B" aria-label="Antique Gold" type="button"></button>
+                  <button class="swatch" data-color="#4A192C" data-note="Deep wine Indo-western ensembles & tailored jackets." style="--sw:#4A192C" aria-label="Deep Wine" type="button"></button>
+                  <button class="swatch" data-color="#2D2D34" data-note="Classic charcoal formal wear with royal pocket squares." style="--sw:#2D2D34" aria-label="Charcoal" type="button"></button>
+                </div>
+                <p class="swatch-note">Antique gold, bronze tuxedos, or organza sarees.</p>
+              </div>
+
+              <button class="flip-trigger-btn" type="button">✦ View Rituals & Flip ↻</button>
+            </div>
+
+            <!-- BACK -->
+            <div class="arch-card flip-face flip-back">
+              <div class="arch-top-pill gold-pill">BANQUET SCHEDULE</div>
+              <h3>Reception Flow</h3>
+              <ul class="ritual-timeline">
+                <li><span>7:00 PM</span>Candlelit Fountain Terrace Arrival</li>
+                <li><span>8:00 PM</span>Newlyweds Toast & Cake Cutting</li>
+                <li><span>8:45 PM</span>7-Course Royal Heritage Dinner</li>
+              </ul>
+              <p class="vibe-tag">🎵 Vibe: Live Sitar, Strings Quartet & Starlight</p>
+
+              <div class="back-actions">
+                <button class="mini-action-btn event-ics-btn"
+                  data-title="Suraj & Radhika — Grand Reception"
+                  data-start="20271105T133000Z"
+                  data-end="20271105T173000Z"
+                  data-loc="Darbar Pavilion & Fountain Terrace, Jaipur"
+                  type="button">📅 Save Event</button>
+                <button class="mini-action-btn copy-addr-btn"
+                  data-address="Darbar Pavilion & Fountain Terrace, Bhawani Singh Rd, Jaipur 302005"
+                  type="button">📍 Copy Venue</button>
+              </div>
+              <button class="flip-trigger-btn back-flip" type="button">↺ Flip to Front</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE RSVP, VIP ROYAL PASS & REACTION WISHES WALL -->
+    <section class="rsvp-section" id="rsvp">
+      <div class="section-header reveal">
+        <span class="section-script">Blessings & Presence</span>
+        <h2 class="section-title">RSVP & Warm Wishes</h2>
+        <p class="section-subtitle">
+          Confirm your presence to unlock your personalized Royal Guest Pass and leave a blessing for Suraj & Radhika.
+        </p>
+      </div>
+
+      <div class="rsvp-layout">
+        <!-- LEFT PANEL: INTERACTIVE RSVP FORM + VIP PASS STAGE -->
+        <div class="rsvp-card-shell reveal" id="rsvpCardShell">
+          <form class="rsvp-form" id="rsvpForm">
+            <h3>Confirm Your Attendance</h3>
+
+            <!-- Animated Attendance Toggle -->
+            <div class="attendance-toggle" id="attendanceToggle">
+              <button type="button" class="att-opt active" data-att="attending">
+                <span>✨</span> Joyfully Attending
+              </button>
+              <button type="button" class="att-opt" data-att="blessing">
+                <span>💌</span> Sending Blessings
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label for="guestName">Your Full Name</label>
+              <input type="text" id="guestName" placeholder="e.g., Aarav & Priya Mehta" required />
+            </div>
+
+            <!-- Interactive Event Selector Chips + Animated Guest Stepper -->
+            <div class="attending-details" id="attendingDetails">
+              <div class="form-group">
+                <label>Which Celebrations Will You Join?</label>
+                <div class="event-chips" id="eventChips">
+                  <button type="button" class="event-chip active" data-event="Haldi">🌼 Haldi</button>
+                  <button type="button" class="event-chip active" data-event="Sangeet">🎶 Sangeet</button>
+                  <button type="button" class="event-chip active" data-event="Shubh Vivah">🪔 Shubh Vivah</button>
+                  <button type="button" class="event-chip active" data-event="Reception">🥂 Reception</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Number of Guests</label>
+                <div class="guest-stepper">
+                  <button type="button" class="step-btn" id="guestMinus" aria-label="Decrease guests">−</button>
+                  <span class="step-value" id="guestStepperVal">2</span>
+                  <button type="button" class="step-btn" id="guestPlus" aria-label="Increase guests">+</button>
+                  <span class="step-caption" id="guestStepperText">Guests Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blessing Mood Stamp Selector -->
+            <div class="form-group">
+              <label>Pick a Blessing Stamp</label>
+              <div class="mood-stamps" id="moodStamps">
+                <button type="button" class="mood-pill active" data-mood="🙏 Warm Blessings">🙏 Warm Blessings</button>
+                <button type="button" class="mood-pill" data-mood="💃 Dance Floor Ready">💃 Dance Ready</button>
+                <button type="button" class="mood-pill" data-mood="🥂 Cheers to Forever">🥂 Cheers</button>
+                <button type="button" class="mood-pill" data-mood="❤️ So Happy for You">❤️ Lots of Love</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guestWish">Your Blessing / Note</label>
+              <textarea id="guestWish" rows="3" placeholder="Write a heartfelt blessing or fun memory for Suraj & Radhika..." required></textarea>
+            </div>
+
+            <button type="submit" class="royal-btn primary full-width">
+              ✦ Confirm RSVP & Generate Royal Pass
+            </button>
+          </form>
+
+          <!-- GENERATED 3D VIP ROYAL ENTRY PASS (Revealed on Submit) -->
+          <div class="vip-pass-stage" id="vipPassStage" aria-hidden="true">
+            <div class="vip-pass-card" id="vipPassCard">
+              <div class="vip-pass-shine"></div>
+              <div class="vip-pass-top">
+                <span class="vip-crest">❖ ROYAL GUEST PASS ❖</span>
+                <span class="vip-code" id="passCode">SR-2027-0001</span>
+              </div>
+              <h4 class="vip-couple">Suraj & Radhika</h4>
+              <p class="vip-date-line">4 NOVEMBER 2027 · RAMBAGH HERITAGE, JAIPUR</p>
+
+              <div class="vip-guest-block">
+                <span class="vip-label">HONOURED GUEST</span>
+                <strong class="vip-guest-name" id="passGuestName">Guest Name</strong>
+                <span class="vip-meta-pill" id="passGuestMeta">2 Guests · All Celebrations</span>
+              </div>
+
+              <div class="vip-divider"></div>
+              <p class="vip-footer-note">Present this royal invitation pass at the welcome desk · With love & blessings</p>
+            </div>
+
+            <div class="vip-pass-actions">
+              <button type="button" class="royal-btn primary" id="downloadPassBtn">⬇ Download Pass (PNG)</button>
+              <button type="button" class="royal-btn outline-dark" id="newRsvpBtn">✎ Add Another RSVP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: LIVE WISHES WALL WITH REACTIONS & FILTER -->
+        <div class="wishes-panel reveal">
+          <div class="wishes-head">
+            <div>
+              <h3>Wall of Blessings</h3>
+              <div class="wish-filter-pills" id="wishFilterPills">
+                <button type="button" class="wf-pill active" data-filter="all">All</button>
+                <button type="button" class="wf-pill" data-filter="attending">Attending</button>
+              </div>
+            </div>
+            <span class="wish-count-badge" id="wishCountBadge">3 Wishes</span>
+          </div>
+          <div class="wishes-list" id="wishesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROYAL PALACE SILHOUETTE FOOTER -->
+    <footer class="royal-footer">
+      <svg class="palace-silhouette" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,180 L0,130 L90,130 L90,105 Q120,75 150,105 L150,130 L260,130 L260,92 L285,92 L285,68 Q320,32 355,68 L355,92 L380,92 L380,130 L560,130 L560,96 L610,96 L610,64 Q720,2 830,64 L830,96 L880,96 L880,130 L1060,130 L1060,92 L1085,92 L1085,68 Q1120,32 1155,68 L1155,92 L1180,92 L1180,130 L1290,130 L1290,105 Q1320,75 1350,105 L1350,130 L1440,130 L1440,180 Z" fill="rgba(229, 193, 123, 0.16)" />
+      </svg>
+      <div class="footer-inner">
+        <p class="footer-script">Suraj & Radhika</p>
+        <p class="footer-date">4 November 2027 · Jaipur</p>
+        <p class="footer-note">Crafted with love & royal blessings for family and friends.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

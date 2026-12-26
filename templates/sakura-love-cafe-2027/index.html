@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura Love Café 2027 🍓🌸 Kawaii New Year Bakery</title>
+
+  <!-- Cute Bakery Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Patrick+Hand&family=Satisfy&family=Varela+Round&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Top Berry-Matcha Scroll Progress -->
+  <div id="scrollBar" class="scroll-bar"></div>
+
+  <!-- Pastel Gingham & Soft Blobs Background -->
+  <div class="bakery-bg" aria-hidden="true">
+    <div class="bg-blob blob-pink"></div>
+    <div class="bg-blob blob-mint"></div>
+    <div class="bg-blob blob-peach"></div>
+    <div class="bg-gingham"></div>
+    <span class="bg-doodle bd1">🍓</span>
+    <span class="bg-doodle bd2">🌸</span>
+    <span class="bg-doodle bd3">🧁</span>
+    <span class="bg-doodle bd4">🧋</span>
+    <span class="bg-doodle bd5">🎀</span>
+    <span class="bg-doodle bd6">✨</span>
+  </div>
+
+  <!-- Sakura Petals & Sprinkles Canvas -->
+  <canvas id="cafeCanvas"></canvas>
+
+  <!-- Floating 15 Sweet Bakery Notes Layer -->
+  <div id="sweetNotesLayer" class="sweet-notes-layer" aria-hidden="true"></div>
+
+  <!-- ================= OPENING: SLIDING CAFÉ DOORS & FLIP SIGN ================= -->
+  <section id="cafeOpening" class="cafe-opening">
+    <div class="opening-awning" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="cafe-door door-l">
+      <div class="door-glass-grid"></div>
+      <div class="door-brass-handle"></div>
+    </div>
+
+    <div class="cafe-door door-r">
+      <div class="door-glass-grid"></div>
+      <div class="door-brass-handle"></div>
+    </div>
+
+    <div class="shop-sign-stage">
+      <span class="sign-bell">🔔</span>
+      <div class="sign-string"></div>
+
+      <button id="shopSignBtn" class="flip-sign-card" aria-label="Flip Cafe Sign to Open 2027">
+        <div class="flip-sign-inner">
+          <div class="sign-face sign-closed">
+            <small>✦ TAP TO FLIP ✦</small>
+            <strong>CLOSED</strong>
+            <span>Ready for 2027? 🍓</span>
+          </div>
+          <div class="sign-face sign-open">
+            <small>✦ WELCOME IN ✦</small>
+            <strong>OPEN 2027</strong>
+            <span>Freshly Baked Love ♡</span>
+          </div>
+        </div>
+      </button>
+
+      <h1 class="opening-brand">Sakura Love Café <span>2027</span></h1>
+      <p class="opening-desc">Flip the wooden sign to slide open our cozy bakery doors</p>
+      <button id="openCafeBtn" class="bakery-btn berry-btn">
+        Flip Sign & Enter Café 🌸🍓
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MAIN SCROLLABLE CAFÉ SHELL ================= -->
+  <div id="cafeShell" class="cafe-shell behind-doors">
+
+    <!-- Striped Bakery Awning Header -->
+    <header class="cafe-header">
+      <div class="header-awning-strip"></div>
+      <div class="header-inner">
+        <div class="cafe-logo">
+          <span class="logo-cupcake">🧁</span>
+          <span>Sakura Café 2027</span>
+        </div>
+
+        <nav class="quick-nav-links" aria-label="Quick Navigation">
+          <a href="#sec-counter">Home</a>
+          <a href="#sec-gacha">Gachapon</a>
+          <a href="#sec-booth">Photo Booth</a>
+          <a href="#sec-cakebox">Cake & Letter</a>
+          <a href="#sec-radio">Radio & 2027</a>
+        </nav>
+
+        <div class="header-btns">
+          <button id="sweetNotesBtn" class="top-pill pink-pill">🧁 15 Sweet Notes</button>
+          <button id="miniMusicBtn" class="top-pill mint-pill">
+            <span>📻</span>
+            <span id="miniMusicLabel">Play Song</span>
+          </button>
+          <button id="sakuraRainBtn" class="top-pill peach-pill">🌸 Sakura Rain</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="cafe-main">
+
+      <!-- ===== SECTION 1: CAFÉ COUNTER HERO, OVEN TIMER & BREW CLOCK ===== -->
+      <section id="sec-counter" class="cafe-section">
+        <div class="counter-grid">
+
+          <!-- Left: Lace Doily Couple Frame + Peeking Chef Bear -->
+          <article class="bakery-card doily-hero-card">
+            <button id="chefBear" class="cute-char chef-bear" title="Boop Chef Strawberry Bear!" aria-label="Boop Chef Bear">
+              <span class="cb-hat"></span>
+              <span class="cb-ear l"></span>
+              <span class="cb-ear r"></span>
+              <span class="cb-head">
+                <span class="cb-eye l"></span>
+                <span class="cb-eye r"></span>
+                <span class="cb-snout"></span>
+                <span class="cb-blush l"></span>
+                <span class="cb-blush r"></span>
+              </span>
+              <span class="cb-berry">🍓</span>
+            </button>
+
+            <span class="menu-tag tag-berry">🍓 TODAY'S SPECIAL • 2027</span>
+
+            <div id="cakeHeroFrame" class="doily-photo-wrap" title="Tap for frosting sprinkles!">
+              <div class="lace-doily"></div>
+              <div class="strawberry-frame">
+                <img
+                  src="couple.jpg"
+                  alt="Our Cute Photo"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80';"
+                />
+              </div>
+              <span class="corner-berry b1">🍓</span>
+              <span class="corner-berry b2">🌸</span>
+            </div>
+
+            <h2 id="coupleTitle" class="bakery-script">Sweeter Than Strawberry Cream</h2>
+            <p id="coupleSub" class="hand-note">Here is to 2027 — more cozy café dates, warm hugs & happy giggles ♡</p>
+            <span class="tiny-hint">✦ Tap photo for cute frosting sprinkles ✦</span>
+          </article>
+
+          <!-- Right Column: 2027 Oven Timer + Brew Clock + Treat Shower -->
+          <div class="counter-right">
+
+            <article class="bakery-card timer-card">
+              <div class="panel-top">
+                <span class="menu-tag tag-mint">⏰ 2027 OVEN TIMER</span>
+                <button id="celebrateBtn" class="mini-berry-btn">Celebrate 2027 🎉</button>
+              </div>
+              <p id="cdStatus" class="panel-sub">Baking our sweetest 2027 memories in...</p>
+
+              <div class="flip-clock-row">
+                <div class="flip-digit d-pink"><strong id="cdDays">00</strong><span>Days</span></div>
+                <div class="flip-digit d-mint"><strong id="cdHours">00</strong><span>Hours</span></div>
+                <div class="flip-digit d-peach"><strong id="cdMins">00</strong><span>Mins</span></div>
+                <div class="flip-digit d-lav"><strong id="cdSecs">00</strong><span>Secs</span></div>
+              </div>
+            </article>
+
+            <article class="bakery-card brew-card">
+              <div class="brew-info">
+                <span class="menu-tag tag-caramel">☕ BREWING LOVE SINCE</span>
+                <div class="brew-days">
+                  <span id="togetherDays">0</span>
+                  <small>Sweet Days</small>
+                </div>
+                <div id="togetherClock" class="brew-time-pill">00h : 00m : 00s</div>
+                <p class="hand-mini">Warm & freshly brewed since our favorite day in 2024 🍓</p>
+              </div>
+              <div class="steaming-latte" aria-hidden="true">
+                <span class="steam s1">~</span>
+                <span class="steam s2">~</span>
+                <div class="latte-cup">
+                  <span class="latte-heart">♡</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Cute Dessert Emoji Shower Strip -->
+            <article class="bakery-card treat-bar-card">
+              <span class="treat-label">Tap a treat to rain sweet vibes:</span>
+              <div class="treat-buttons">
+                <button class="treat-btn" data-emoji="🍓">🍓</button>
+                <button class="treat-btn" data-emoji="🌸">🌸</button>
+                <button class="treat-btn" data-emoji="🧁">🧁</button>
+                <button class="treat-btn" data-emoji="🧋">🧋</button>
+                <button class="treat-btn" data-emoji="💖">💖</button>
+                <button class="treat-btn" data-emoji="🎀">🎀</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 2: KAWAII GACHAPON CAPSULE MACHINE ===== -->
+      <section id="sec-gacha" class="cafe-section">
+        <div class="sec-heading">
+          <span class="menu-tag tag-berry">🎰 KAWAII CAPSULE TOY MACHINE</span>
+          <h2>2027 Romantic Gachapon</h2>
+          <p>Dial ghumao aur dekho kaunsa cute date coupon ya promise capsule se bahar nikalta hai! 🍓🎀</p>
+        </div>
+
+        <div class="gacha-layout bakery-card">
+          <!-- Cute Character 2: Smiling Boba Buddy -->
+          <button id="bobaBuddy" class="cute-char boba-buddy" title="Boop Smiling Boba!" aria-label="Boop Boba Buddy">
+            <span class="bb-straw"></span>
+            <span class="bb-cup">
+              <span class="bb-eye l"></span><span class="bb-eye r"></span>
+              <span class="bb-blush l"></span><span class="bb-blush r"></span>
+              <span class="bb-smile"></span>
+              <span class="bb-pearls">•••</span>
+            </span>
+          </button>
+
+          <!-- CSS Illustrated Pastel Gachapon Machine -->
+          <div class="gacha-machine-col">
+            <div class="gacha-machine">
+              <div class="gacha-cap">✦ LOVE GACHA ✦</div>
+              <div class="gacha-globe">
+                <span class="mini-cap mc1"></span>
+                <span class="mini-cap mc2"></span>
+                <span class="mini-cap mc3"></span>
+                <span class="mini-cap mc4"></span>
+                <span class="mini-cap mc5"></span>
+                <span class="mini-cap mc6"></span>
+                <span class="mini-cap mc7"></span>
+                <span class="gacha-glass-shine"></span>
+              </div>
+              <div class="gacha-body">
+                <button id="gachaKnob" class="gacha-dial" title="Turn Dial!" aria-label="Turn Gachapon Dial">
+                  <span></span>
+                </button>
+                <div class="gacha-chute">
+                  <span id="gachaCapsuleDrop" class="dropped-capsule hidden"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capsule Prize Display -->
+          <div class="gacha-prize-col">
+            <span class="menu-tag tag-mint">🎁 CAPSULE PRIZE</span>
+            <h3 id="gachaTitle">Turn the Dial for a Surprise!</h3>
+            <p id="gachaDesc" class="hand-note">
+              Har capsule ke andar 2027 ka ek pyara romantic coupon ya cute dare chhupa hai — try karo! 🌸
+            </p>
+            <div class="gacha-actions">
+              <button id="gachaSpinBtn" class="bakery-btn berry-btn">
+                Drop a Capsule 🎰💗
+              </button>
+              <span class="gacha-stat">Capsules Opened: <strong id="gachaCount">0</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 3: PURIKURA PHOTO-BOOTH & LIVE STICKER STAMPER ===== -->
+      <section id="sec-booth" class="cafe-section">
+        <div class="sec-heading">
+          <span class="menu-tag tag-caramel">📸 2026 PURIKURA PHOTO BOOTH</span>
+          <h2>Our Cute Scrapbook Filmstrip</h2>
+          <p>Arrows ya niche filmstrip se memories dekho — aur upar stickers select karke photo par stamp bhi laga sakte ho! 🎀</p>
+        </div>
+
+        <div class="booth-container bakery-card">
+          <div class="booth-main-stage">
+            <button id="pbPrevBtn" class="booth-nav-btn" aria-label="Previous Memory">◀</button>
+
+            <div class="booth-polaroid-frame">
+              <div id="pbPhotoArea" class="booth-photo-area" title="Click anywhere on photo to stamp selected sticker!">
+                <img id="pbMainImg" src="" alt="Romantic Memory" />
+                <div id="pbStampLayer" class="pb-stamp-layer"></div>
+              </div>
+
+              <div class="booth-story-panel">
+                <div class="booth-meta-tags">
+                  <span id="pbDate" class="menu-tag tag-berry"></span>
+                  <span id="pbMood" class="menu-tag tag-mint"></span>
+                </div>
+                <h3 id="pbTitle"></h3>
+                <p id="pbNote" class="hand-note"></p>
+
+                <!-- Live Kawaii Sticker Stamper Bar -->
+                <div class="stamper-bar">
+                  <span>Tap photo to stamp:</span>
+                  <div id="stampPicker" class="stamp-picker">
+                    <button type="button" class="stamp-opt active" data-stamp="🍓">🍓</button>
+                    <button type="button" class="stamp-opt" data-stamp="🌸">🌸</button>
+                    <button type="button" class="stamp-opt" data-stamp="🎀">🎀</button>
+                    <button type="button" class="stamp-opt" data-stamp="💗">💗</button>
+                    <button type="button" class="stamp-opt" data-stamp="✨">✨</button>
+                  </div>
+                  <button type="button" id="clearStampsBtn" class="mini-berry-btn">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <button id="pbNextBtn" class="booth-nav-btn" aria-label="Next Memory">▶</button>
+          </div>
+
+          <!-- Filmstrip Thumbnail Selector -->
+          <div id="pbThumbStrip" class="pb-thumb-strip"></div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 4: RIBBON CAKE-BOX LETTER & INTERACTIVE 2027 CAKE DECORATOR ===== -->
+      <section id="sec-cakebox" class="cafe-section">
+        <div class="sec-heading">
+          <span class="menu-tag tag-berry">🎀 SWEETEST SURPRISE BOX</span>
+          <h2>Cake-Box Letter & Decorate Our 2027 Cake</h2>
+          <p>Pink cake box kholo love letter padhne ke liye, aur bagal me apna 2027 cake toppings se sajao! 🎂</p>
+        </div>
+
+        <div class="cakebox-grid">
+          <!-- Left: Pink Bakery Cake-Box Love Letter -->
+          <div id="cakeBoxWrap" class="bakery-card cakebox-letter-card">
+            <div class="cakebox-closed-view">
+              <div class="pink-cakebox">
+                <div class="box-lid">
+                  <span class="box-bow">🎀</span>
+                </div>
+                <div class="box-base">
+                  <span class="box-ribbon-v"></span>
+                  <div class="box-sticker">For My Cutie 🍓<br /><small>2027 Letter</small></div>
+                </div>
+              </div>
+              <button id="openBoxBtn" class="bakery-btn berry-btn">Lift Cake-Box Lid 💌</button>
+            </div>
+
+            <div class="cakebox-open-letter">
+              <div class="letter-top-row">
+                <span class="bakery-script small-script">Dear Sweetest Human,</span>
+                <button id="closeBoxBtn" class="mini-berry-btn">Close Box ↺</button>
+              </div>
+              <div id="letterBody" class="letter-lines"></div>
+              <div class="letter-bottom-row">
+                <img
+                  class="letter-gif"
+                  src="https://media.giphy.com/media/M90mJvfWfd5mbUuULX/giphy.gif"
+                  alt="Cute Heart Cake"
+                  onerror="this.style.display='none'"
+                />
+                <span class="letter-sign">Baked with love, forever yours 🍓♡</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 2027 Cake Decorator + Virtual Hug -->
+          <div class="cake-game-col">
+            <article class="bakery-card cake-decorator-card">
+              <span class="menu-tag tag-mint">🎂 MINI GAME • DECORATE 2027 CAKE</span>
+              <h3>Build Our New Year Cake!</h3>
+
+              <div class="cake-stage">
+                <div class="cake-candles">
+                  <div class="candle"><span class="flame"></span></div>
+                  <div class="candle"><span class="flame"></span></div>
+                  <div class="candle"><span class="flame"></span></div>
+                </div>
+                <div id="layerToppings" class="cake-toppings-layer"></div>
+                <div class="cake-tier tier-top">
+                  <div class="frosting-drip"></div>
+                </div>
+                <div class="cake-tier tier-bottom">
+                  <div class="frosting-drip"></div>
+                  <span class="cake-banner">2027 ♡</span>
+                </div>
+                <div class="cake-plate"></div>
+              </div>
+
+              <div class="topping-toolbar">
+                <button type="button" class="top-add-btn" data-top="🍓">+ 🍓 Berry</button>
+                <button type="button" class="top-add-btn" data-top="🌸">+ 🌸 Sakura</button>
+                <button type="button" class="top-add-btn" data-top="🍒">+ 🍒 Cherry</button>
+                <button type="button" class="top-add-btn" data-top="⭐">+ ⭐ Star</button>
+              </div>
+
+              <div class="cake-btn-row">
+                <button id="blowCandlesBtn" class="bakery-btn mint-btn">Blow Candles & Wish 🕯️✨</button>
+                <button id="resetCakeBtn" class="mini-berry-btn">Re-light</button>
+              </div>
+              <p id="cakeMsg" class="cake-status">Add cute toppings then blow the candles!</p>
+            </article>
+
+            <article class="bakery-card hug-cafe-card">
+              <h3>Want a Warm Bakery Hug?</h3>
+              <div class="hug-row">
+                <button id="hugBtn" class="bakery-btn berry-btn">Send Sweet Hug 🤗🍓</button>
+                <span class="hug-badge">Hugs: <strong id="hugCount">0</strong></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 5: MINT CAFÉ RADIO & SMILING BOBA 2027 BUCKET LIST ===== -->
+      <section id="sec-radio" class="cafe-section">
+        <div class="sec-heading">
+          <span class="menu-tag tag-mint">📻 CAFÉ RADIO & 2027 SWEET MENU</span>
+          <h2>Cozy Tunes & Boba Wish Cup</h2>
+          <p>Café radio chalao (Shiba puppy beat par dance karega!) aur apni 2027 wishes se Boba Cup bharo 🧋</p>
+        </div>
+
+        <!-- Retro Mint Café Radio -->
+        <div class="cafe-radio-card">
+          <!-- Cute Character 3: Grooving Shiba Inu Puppy -->
+          <button id="shibaBuddy" class="cute-char shiba-buddy" title="Pet the Shiba Puppy!" aria-label="Pet Shiba Puppy">
+            <span class="sh-ear l"></span>
+            <span class="sh-ear r"></span>
+            <span class="sh-head">
+              <span class="sh-cheek"></span>
+              <span class="sh-eye l"></span>
+              <span class="sh-eye r"></span>
+              <span class="sh-nose"></span>
+              <span class="sh-blush l"></span>
+              <span class="sh-blush r"></span>
+            </span>
+            <span class="sh-note">♫</span>
+          </button>
+
+          <div class="radio-speaker-box">
+            <div id="radioTape" class="speaker-grill">
+              <img
+                src="couple.jpg"
+                alt="Album Cover"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80';"
+              />
+            </div>
+            <div id="radioEq" class="boba-eq">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="radio-console">
+            <div class="radio-screen">
+              <small>🌸 SAKURA FM • 2027</small>
+              <h3 id="nowPlayingTitle">Select a Track</h3>
+              <p id="nowPlayingArtist">Tap Play to start cozy café music</p>
+              <small id="audioError" class="audio-err hidden"></small>
+            </div>
+
+            <div class="radio-seek-row">
+              <span id="currentTimeEl">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" />
+              <span id="durationEl">0:00</span>
+            </div>
+
+            <div class="radio-controls-bar">
+              <button id="prevTrackBtn" class="rad-btn" title="Previous">⏮</button>
+              <button id="playPauseBtn" class="rad-btn rad-play" title="Play / Pause">▶</button>
+              <button id="nextTrackBtn" class="rad-btn" title="Next">⏭</button>
+            </div>
+
+            <div id="trackButtons" class="radio-track-chips"></div>
+          </div>
+        </div>
+
+        <!-- 2027 Sweet Menu Order Slip + Smiling Boba Milk Tea Cup -->
+        <div class="boba-wish-grid">
+          <!-- Visual Boba Cup that fills with smiling pearls -->
+          <article class="bakery-card boba-cup-card">
+            <span class="menu-tag tag-caramel">🧋 2027 BOBA METER</span>
+            <div class="boba-cup-visual">
+              <div class="big-straw"></div>
+              <div class="cup-dome-lid"></div>
+              <div class="cup-glass">
+                <div class="milk-tea-fill"></div>
+                <div id="bobaPearlsLayer" class="pearls-cluster"></div>
+              </div>
+            </div>
+            <p id="bobaCountLabel" class="boba-caption">0 Sweet Pearls Earned 🧋</p>
+          </article>
+
+          <!-- Bakery Order Slip Checklist -->
+          <article class="bakery-card order-slip-card">
+            <div class="slip-header">
+              <div>
+                <h3>2027 Sweet Order Slip 📝</h3>
+                <p class="hand-mini">Jo wishes poore hon unpe tap karke "SERVED ♡" stamp lagao!</p>
+              </div>
+              <span id="promiseProgress" class="menu-tag tag-berry">0 / 0 Served</span>
+            </div>
+
+            <form id="promiseForm" class="order-form">
+              <input id="promiseInput" type="text" placeholder="Add a cute 2027 date or wish (e.g. Matcha & Waffle date)..." maxlength="80" required />
+              <button type="submit" class="bakery-btn berry-btn">Order 🍓</button>
+            </form>
+
+            <ul id="promiseList" class="order-list"></ul>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Cute Character 4: Floating Sakura & Matcha Mochi Twins -->
+    <div class="mochi-twins-widget">
+      <div id="mochiTwinsBubble" class="twins-bubble">Squish us for lucky 2027 vibes! 🍡🌸</div>
+      <button id="mochiTwinsBtn" class="mochi-twins-btn" aria-label="Squish Sakura and Matcha Mochi Twins" title="Squish us!">
+        <span class="twin-heart">💗</span>
+        <span class="mochi-bun sakura-bun">
+          <span class="mb-flower">🌸</span>
+          <span class="mb-eye l"></span><span class="mb-eye r"></span>
+          <span class="mb-blush l"></span><span class="mb-blush r"></span>
+          <span class="mb-smile"></span>
+        </span>
+        <span class="mochi-bun matcha-bun">
+          <span class="mb-flower">🍃</span>
+          <span class="mb-eye l"></span><span class="mb-eye r"></span>
+          <span class="mb-blush l"></span><span class="mb-blush r"></span>
+          <span class="mb-smile"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= ROMANTIC COZY HUG GIF MODAL ================= -->
+  <div id="hugModal" class="hug-modal hidden" role="dialog" aria-modal="true">
+    <div class="hug-box">
+      <button id="hugModalClose" class="hug-close-btn" aria-label="Close">✕</button>
+      <span class="menu-tag tag-berry">🤗 WARM BAKERY HUG SERVED!</span>
+
+      <div class="hug-media">
+        <img id="hugGifImg" src="https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif" alt="Cute Romantic Hug GIF" />
+
+        <!-- Pure CSS Animated Hugging Mochi Twins Fallback -->
+        <div id="hugFallback" class="mochi-hug-fallback hidden" aria-hidden="true">
+          <span class="mhf-icon a">🍓</span>
+          <span class="mhf-icon b">💖</span>
+          <span class="mhf-icon c">🌸</span>
+          <div class="mhf-pair">
+            <div class="mhf-bun b-pink"><span class="mhe l"></span><span class="mhe r"></span></div>
+            <div class="mhf-bun b-mint"><span class="mhe l"></span><span class="mhe r"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Warmest Strawberry-Sweet 2027 Hug ♡</h3>
+      <p class="hand-note">Total cozy hugs served: <strong id="hugModalCount">1</strong></p>
+      <button id="hugAgainBtn" class="bakery-btn mint-btn">Serve Another Hug 🍓💞</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

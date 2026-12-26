@@ -1,0 +1,9 @@
+{
+  "id": "W06",
+  "category": "wishes",
+  "name": "Ocean Glow",
+  "description": "A cool ocean-blue celebration with aqua light trails.",
+  "price": 499,
+  "slug": "ocean-glow",
+  "demo": "index.html"
+}

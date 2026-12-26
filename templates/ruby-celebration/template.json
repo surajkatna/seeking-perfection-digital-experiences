@@ -1,0 +1,9 @@
+{
+  "id": "W08",
+  "category": "wishes",
+  "name": "Ruby Celebration",
+  "description": "A dramatic ruby-red night with rose velvet and candle gold.",
+  "price": 499,
+  "slug": "ruby-celebration",
+  "demo": "index.html"
+}

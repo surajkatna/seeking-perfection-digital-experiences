@@ -1,0 +1,3 @@
+import {requireSupabase} from './supabase.js';
+const form=document.querySelector('#login-form'),status=document.querySelector('#login-status');
+form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='Signing in…';try{const sb=requireSupabase();const {data,error}=await sb.auth.signInWithPassword({email:document.querySelector('#email').value.trim(),password:document.querySelector('#password').value});if(error)throw error;const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('id',data.user.id).single();if(profileError)throw profileError;location.href=profile.role==='admin'?'admin.html':'client-dashboard.html';}catch(err){status.textContent=err.message||'Unable to sign in.';}});

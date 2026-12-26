@@ -1,0 +1,1 @@
+const q=new URLSearchParams(location.search);const a=q.get('yourName'),b=q.get('partnerName');if(a||b)document.querySelector('#names').innerHTML=`${a||'Your name'} <i>&</i> ${b||'Their name'}`;const dt=q.get('date');if(dt)document.querySelector('#date').textContent=new Date(dt+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});

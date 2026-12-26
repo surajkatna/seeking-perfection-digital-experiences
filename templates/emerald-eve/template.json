@@ -1,0 +1,9 @@
+{
+  "id": "W04",
+  "category": "wishes",
+  "name": "Emerald Eve",
+  "description": "A lush emerald celebration with jade glow and antique gold.",
+  "price": 499,
+  "slug": "emerald-eve",
+  "demo": "index.html"
+}

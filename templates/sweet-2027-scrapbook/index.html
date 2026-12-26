@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet 2027 ✿ Our Cute New Year Scrapbook</title>
+
+  <!-- Cute Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Top Pastel Scroll Progress Bar -->
+  <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+
+  <!-- Pastel Confetti & Hearts Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Background Doodles -->
+  <div class="bg-doodles" aria-hidden="true">
+    <span class="doodle d1">✿</span>
+    <span class="doodle d2">♡</span>
+    <span class="doodle d3">★</span>
+    <span class="doodle d4">☁</span>
+    <span class="doodle d5">✦</span>
+    <span class="doodle d6">♡</span>
+    <span class="doodle d7">🎀</span>
+    <span class="doodle d8">🍓</span>
+  </div>
+
+  <!-- ================= OPENING SCREEN: TEARABLE 2027 LOVE TICKET ================= -->
+  <section id="openingScreen" class="opening-screen">
+    <div id="ticketCard" class="ticket-card">
+
+      <!-- TOP HALF OF TICKET -->
+      <div class="ticket-top">
+        <span class="ticket-badge">✦ ADMIT TWO • SPECIAL EDITION ✦</span>
+        <div class="kawaii-mascot" aria-hidden="true">
+          <div class="cloud-face">
+            <span class="eye left"></span>
+            <span class="eye right"></span>
+            <span class="blush left"></span>
+            <span class="blush right"></span>
+            <span class="smile"></span>
+          </div>
+          <span class="floating-mini-heart">💗</span>
+        </div>
+        <h1 class="ticket-title">Happy New Year <span>2027</span></h1>
+        <p class="ticket-sub">A tiny pastel world made just for us</p>
+      </div>
+
+      <!-- TEARABLE PERFORATION SEAM + BREAKABLE HEART SEAL -->
+      <div class="ticket-divider">
+        <span class="notch left"></span>
+        <span class="dashed-line"></span>
+        <span class="tear-ripper" aria-hidden="true">✂✨</span>
+
+        <button id="ticketSealBtn" class="ticket-wax-seal" aria-label="Pop and tear ticket seal" title="Tap to tear!">
+          <span class="seal-half seal-left"><span>♡</span></span>
+          <span class="seal-half seal-right"><span>♡</span></span>
+        </button>
+
+        <span class="notch right"></span>
+      </div>
+
+      <!-- BOTTOM HALF OF TICKET -->
+      <div class="ticket-bottom">
+        <div class="ticket-meta">
+          <div>
+            <small>FROM</small>
+            <strong>2026 Memories</strong>
+          </div>
+          <div class="plane">✈ ♡</div>
+          <div>
+            <small>TO</small>
+            <strong>Forever 2027</strong>
+          </div>
+        </div>
+
+        <button id="openGiftBtn" class="cute-btn primary-btn pulse-btn">
+          <span>Pop the Seal & Tear Ticket</span> 💌
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MAIN SCROLLABLE APP SHELL ================= -->
+  <div id="appShell" class="app-shell behind-ticket">
+
+    <!-- Top Cute Status Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot">✿</span>
+        <span>Sweet 2027</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="miniMusicBtn" class="pill-btn music-pill" title="Play / Pause Music">
+          <span class="disc-icon">💿</span>
+          <span id="miniMusicLabel">Play Song</span>
+        </button>
+        <button id="sparkleRainBtn" class="pill-btn sparkle-pill" title="Drop Cute Confetti">
+          ✨ Party Pop
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Sections -->
+    <main class="main-stage">
+
+      <!-- ===== SECTION 1: HOME BENTO ===== -->
+      <section id="view-home" class="view-section">
+        <div class="bento-grid">
+
+          <!-- Couple Polaroid Card -->
+          <article class="bento-card polaroid-feature-card">
+            <div class="tape tape-tl"></div>
+            <div class="tape tape-tr"></div>
+            <div id="heroPolaroid" class="hero-polaroid" title="Tap for cute heart stickers!">
+              <div class="photo-frame">
+                <img
+                  src="couple.jpg"
+                  alt="Our Cute Photo"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80';"
+                />
+                <span class="photo-sticker">2027 Cuties 🎀</span>
+              </div>
+              <div class="polaroid-caption">
+                <h2 id="coupleTitle">You & Me, Always</h2>
+                <p id="coupleSubtitle">Cheers to another year of laughs, late talks & warm hugs ♡</p>
+                <span class="tap-hint">✦ Tap photo for heart stamps ✦</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2027 Countdown Card + Peeking Kawaii Bear -->
+          <article class="bento-card countdown-card">
+            <button id="peekingBear" class="peeking-bear" title="Boop the cute bear!" aria-label="Boop the bear">
+              <span class="bear-ear left"></span>
+              <span class="bear-ear right"></span>
+              <span class="bear-head">
+                <span class="bear-eye left"></span>
+                <span class="bear-eye right"></span>
+                <span class="bear-snout"></span>
+                <span class="bear-blush left"></span>
+                <span class="bear-blush right"></span>
+              </span>
+              <span class="bear-paw left"></span>
+              <span class="bear-paw right"></span>
+            </button>
+
+            <div class="card-header">
+              <span class="card-tag tag-yellow">⏳ COUNTDOWN</span>
+              <button id="testFireworksBtn" class="tiny-btn">Preview 2027 🎉</button>
+            </div>
+            <h3 class="card-heading">Stepping into 2027</h3>
+            <p id="cdStatus" class="card-note">Counting every cute second together...</p>
+
+            <div class="countdown-tiles">
+              <div class="time-tile tile-pink">
+                <span id="cdDays">00</span>
+                <small>Days</small>
+              </div>
+              <div class="time-tile tile-butter">
+                <span id="cdHours">00</span>
+                <small>Hours</small>
+              </div>
+              <div class="time-tile tile-mint">
+                <span id="cdMins">00</span>
+                <small>Mins</small>
+              </div>
+              <div class="time-tile tile-lavender">
+                <span id="cdSecs">00</span>
+                <small>Secs</small>
+              </div>
+            </div>
+          </article>
+
+          <!-- Relationship Duration Card -->
+          <article class="bento-card together-card">
+            <span class="card-tag tag-mint">💞 LOVE CLOCK</span>
+            <h3 class="card-heading">Being Cute Together</h3>
+            <div class="together-big">
+              <span id="togetherDays">0</span>
+              <small>Days of Us</small>
+            </div>
+            <div id="togetherTime" class="together-sub">00h : 00m : 00s</div>
+            <p id="sinceLabel" class="handwritten-note">Since our favorite day in 2024 ✿</p>
+          </article>
+
+          <!-- Cute Fortune Jar + Emoji Rain Card -->
+          <article class="bento-card fortune-card">
+            <span class="card-tag tag-lavender">🍓 SWEET JAR</span>
+            <h3 class="card-heading">Tap for a 2027 Note</h3>
+            <div class="wish-bubble">
+              <p id="wishText">Click the button below to pick a cute little note from the jar! 💌</p>
+            </div>
+            <div class="fortune-actions">
+              <button id="newWishBtn" class="cute-btn secondary-btn">
+                Pick a Cute Note 🎀
+              </button>
+            </div>
+
+            <div class="reaction-strip">
+              <span class="reaction-label">Tap to shower cute vibes:</span>
+              <div id="reactionBar" class="reaction-bar">
+                <button class="react-btn" data-emoji="💖">💖</button>
+                <button class="react-btn" data-emoji="🍓">🍓</button>
+                <button class="react-btn" data-emoji="🎀">🎀</button>
+                <button class="react-btn" data-emoji="✨">✨</button>
+                <button class="react-btn" data-emoji="🥺">🥺</button>
+                <button class="react-btn" data-emoji="🧸">🧸</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <div class="section-ribbon" aria-hidden="true"><span>✿</span><i></i><span>♡</span><i></i><span>✿</span></div>
+
+      <!-- ===== SECTION 2: 2026 MEMORIES (3D FLIP POLAROIDS) ===== -->
+      <section id="view-memories" class="view-section">
+        <div class="section-intro">
+          <span class="card-tag tag-pink">📸 2026 SCRAPBOOK</span>
+          <h2>Our Little Polaroid Wall</h2>
+          <p>Kisi bhi Polaroid par tap karo — card flip hoke uski sweet memory dikhayega ♡</p>
+          <div id="memoryFilterBar" class="filter-pills"></div>
+        </div>
+
+        <div id="memoriesGrid" class="memories-grid"></div>
+      </section>
+
+      <div class="section-ribbon" aria-hidden="true"><span>💌</span><i></i><span>✨</span><i></i><span>💌</span></div>
+
+      <!-- ===== SECTION 3: SECRET LOVE LETTER ===== -->
+      <section id="view-letter" class="view-section">
+        <div class="section-intro letter-intro">
+          <span class="card-tag tag-yellow">💌 HANDWRITTEN NOTE</span>
+          <h2>A Little Letter for 2027</h2>
+          <p>Envelope kholne ke liye center wale heart seal par tap karo!</p>
+        </div>
+
+        <div class="letter-stage">
+          <div id="envelopeWrapper" class="envelope-wrapper">
+            <div class="envelope-box">
+              <div class="envelope-back"></div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+              <button id="envelopeSealBtn" class="wax-seal-btn" aria-label="Open Love Letter">
+                <span>♡</span>
+              </button>
+            </div>
+
+            <div class="letter-paper">
+              <button id="closeLetterBtn" class="letter-close-btn" title="Fold Letter Back" aria-label="Fold Letter">✕</button>
+              <div class="letter-paper-header">
+                <span>Dear Favorite Human,</span>
+                <span class="letter-stamp">2027 ♡</span>
+              </div>
+              <div id="letterContent" class="letter-body"></div>
+              <div class="letter-footer">
+                <img
+                  class="letter-cute-gif"
+                  src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+                  alt="Cute Love Heart"
+                  onerror="this.style.display='none'"
+                />
+                <p class="letter-sign">Forever yours, with lots of hugs ✿</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hug-bar">
+            <button id="hugBtn" class="cute-btn primary-btn">
+              Send a Virtual Hug 🤗
+            </button>
+            <span class="hug-badge">Hugs Sent: <strong id="hugCount">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-ribbon" aria-hidden="true"><span>🎵</span><i></i><span>💿</span><i></i><span>🎵</span></div>
+
+      <!-- ===== SECTION 4: KAWAII VINYL JUKEBOX ===== -->
+      <section id="view-music" class="view-section">
+        <div class="section-intro">
+          <span class="card-tag tag-lavender">🎵 2026 FAVORITES</span>
+          <h2>Our Cute Vinyl Jukebox</h2>
+          <p>Apni favorite playlist choose karo aur vibe enjoy karo 🎧</p>
+        </div>
+
+        <div class="jukebox-layout">
+          <div class="bento-card player-card">
+            <div class="vinyl-stage">
+              <div id="vinylDisc" class="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <img
+                  id="vinylArt"
+                  src="couple.jpg"
+                  alt="Album Art"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80';"
+                />
+                <div class="vinyl-hole"></div>
+              </div>
+              <div id="equalizer" class="equalizer">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="now-playing">
+              <h3 id="nowPlayingTitle">Select a Song</h3>
+              <p id="nowPlayingArtist">Tap Play to start music</p>
+              <small id="audioError" class="audio-error hidden"></small>
+            </div>
+
+            <div class="progress-wrap">
+              <span id="currentTimeEl">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" />
+              <span id="durationEl">0:00</span>
+            </div>
+
+            <div class="player-controls">
+              <button id="prevTrackBtn" class="ctrl-btn" title="Previous">⏮</button>
+              <button id="playPauseBtn" class="ctrl-btn play-main" title="Play / Pause">▶</button>
+              <button id="nextTrackBtn" class="ctrl-btn" title="Next">⏭</button>
+            </div>
+          </div>
+
+          <div class="bento-card playlist-card">
+            <div class="playlist-head">
+              <h3>Playlists 💿</h3>
+              <div id="playlistTabs" class="filter-pills small-pills"></div>
+            </div>
+            <ul id="trackList" class="track-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-ribbon" aria-hidden="true"><span>🎯</span><i></i><span>🌟</span><i></i><span>🎯</span></div>
+
+      <!-- ===== SECTION 5: 2027 PROMISES & BUCKET LIST ===== -->
+      <section id="view-promises" class="view-section">
+        <div class="section-intro">
+          <span class="card-tag tag-mint">🎯 2027 GOALS</span>
+          <h2>Our 2027 Cute Bucket List</h2>
+          <p>Jo promises poore hote jayein unpe tick maaro — ya apna naya wish add karo!</p>
+        </div>
+
+        <div class="bento-card promises-card">
+          <div class="promise-top">
+            <div class="promise-bar-track">
+              <div id="promiseBarFill" class="promise-bar-fill"></div>
+            </div>
+            <span id="promiseProgress" class="progress-pill">0 / 0 Completed</span>
+          </div>
+
+          <form id="promiseForm" class="promise-form">
+            <input id="promiseInput" type="text" placeholder="Write a cute 2027 wish (e.g. Late night ice cream date)..." maxlength="80" required />
+            <button type="submit" class="cute-btn primary-btn">Add ✦</button>
+          </form>
+
+          <ul id="promiseList" class="promise-list"></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Dock (Scroll-Synced) -->
+    <nav class="cute-dock" aria-label="Main Navigation">
+      <button class="dock-btn active" data-view="view-home">
+        <span class="dock-ico">🏠</span>
+        <span class="dock-txt">Home</span>
+      </button>
+      <button class="dock-btn" data-view="view-memories">
+        <span class="dock-ico">📸</span>
+        <span class="dock-txt">Memories</span>
+      </button>
+      <button class="dock-btn" data-view="view-letter">
+        <span class="dock-ico">💌</span>
+        <span class="dock-txt">Letter</span>
+      </button>
+      <button class="dock-btn" data-view="view-music">
+        <span class="dock-ico">🎵</span>
+        <span class="dock-txt">Music</span>
+      </button>
+      <button class="dock-btn" data-view="view-promises">
+        <span class="dock-ico">🎯</span>
+        <span class="dock-txt">2027</span>
+      </button>
+    </nav>
+
+    <!-- Interactive Floating Mochi Bunny Mascot -->
+    <div class="mochi-widget">
+      <div id="mochiBubble" class="mochi-bubble">Scroll down or tap me! ♡</div>
+      <button id="mochiBuddy" class="mochi-buddy" aria-label="Pet cute bunny mascot" title="Pet me!">
+        <span class="bunny-ear left"></span>
+        <span class="bunny-ear right"></span>
+        <span class="bunny-body">
+          <span class="bunny-eye left"></span>
+          <span class="bunny-eye right"></span>
+          <span class="bunny-blush left"></span>
+          <span class="bunny-blush right"></span>
+          <span class="bunny-mouth"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= VIRTUAL HUG ONLINE GIF MODAL ================= -->
+  <div id="hugModal" class="hug-modal hidden" role="dialog" aria-modal="true">
+    <div class="hug-modal-card">
+      <button id="hugModalClose" class="modal-close" aria-label="Close">✕</button>
+      <span class="card-tag tag-pink">🤗 BIG WARM HUG DELIVERED!</span>
+
+      <div class="hug-media-stage">
+        <img id="hugGifImg" src="https://media.giphy.com/media/ZBQhoZC0nqknSviPqT/giphy.gif" alt="Cute Romantic Hug GIF" />
+
+        <!-- Seamless Animated Fallback if Offline -->
+        <div id="hugFallback" class="hug-fallback hidden" aria-hidden="true">
+          <span class="hug-heart h1">💗</span>
+          <span class="hug-heart h2">💖</span>
+          <span class="hug-heart h3">✨</span>
+
+          <div class="hug-duo">
+            <div class="mini-char char-bear">
+              <span class="c-ear left"></span>
+              <span class="c-ear right"></span>
+              <span class="c-face">
+                <span class="c-eye left"></span>
+                <span class="c-eye right"></span>
+                <span class="c-blush left"></span>
+                <span class="c-blush right"></span>
+                <span class="c-smile"></span>
+              </span>
+              <span class="c-arm"></span>
+            </div>
+
+            <div class="mini-char char-bunny">
+              <span class="b-ear left"></span>
+              <span class="b-ear right"></span>
+              <span class="c-face">
+                <span class="c-eye left"></span>
+                <span class="c-eye right"></span>
+                <span class="c-blush left"></span>
+                <span class="c-blush right"></span>
+                <span class="c-smile"></span>
+              </span>
+              <span class="c-arm"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Squeeeze!! Tightest 2027 Hug ♡</h3>
+      <p class="hug-modal-sub">Total cozy hugs sent so far: <strong id="hugModalCount">1</strong></p>
+      <button id="hugAgainBtn" class="cute-btn secondary-btn">Hug Again! 💞</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

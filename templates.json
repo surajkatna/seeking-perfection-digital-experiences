@@ -1,0 +1,212 @@
+{
+  "manifest": {
+    "brand": "Seeking Perfection",
+    "product": "Moments Studio",
+    "currency": "INR",
+    "categories": {
+      "wishes": {
+        "count": 11,
+        "price": 499
+      },
+      "proposal": {
+        "count": 6,
+        "price": 999
+      },
+      "wedding": {
+        "count": 8,
+        "price": 1499
+      }
+    },
+    "templateCount": 25
+  },
+  "templates": [
+    {
+      "id": "W01",
+      "category": "wishes",
+      "name": "Aurora Midnight",
+      "price": 499,
+      "slug": "aurora-midnight",
+      "description": "A deep midnight sky with electric teal auroras and silver starlight."
+    },
+    {
+      "id": "W02",
+      "category": "wishes",
+      "name": "Champagne Noir",
+      "price": 499,
+      "slug": "champagne-noir",
+      "description": "Black-tie celebration with champagne gold, ivory glass and warm lights."
+    },
+    {
+      "id": "W03",
+      "category": "wishes",
+      "name": "Rose Gold Dream",
+      "price": 499,
+      "slug": "rose-gold-dream",
+      "description": "Blush rose-gold gradients with soft pearl highlights."
+    },
+    {
+      "id": "W04",
+      "category": "wishes",
+      "name": "Emerald Eve",
+      "price": 499,
+      "slug": "emerald-eve",
+      "description": "A lush emerald celebration with jade glow and antique gold."
+    },
+    {
+      "id": "W05",
+      "category": "wishes",
+      "name": "Lavender Sky",
+      "price": 499,
+      "slug": "lavender-sky",
+      "description": "A dreamy lilac and periwinkle night with soft silver sparkle."
+    },
+    {
+      "id": "W06",
+      "category": "wishes",
+      "name": "Ocean Glow",
+      "price": 499,
+      "slug": "ocean-glow",
+      "description": "A cool ocean-blue celebration with aqua light trails."
+    },
+    {
+      "id": "W07",
+      "category": "wishes",
+      "name": "Sunset Blush",
+      "price": 499,
+      "slug": "sunset-blush",
+      "description": "Warm coral, apricot and sunset-pink celebration tones."
+    },
+    {
+      "id": "W08",
+      "category": "wishes",
+      "name": "Ruby Celebration",
+      "price": 499,
+      "slug": "ruby-celebration",
+      "description": "A dramatic ruby-red night with rose velvet and candle gold."
+    },
+    {
+      "id": "W09",
+      "category": "wishes",
+      "name": "Icy Crystal",
+      "price": 499,
+      "slug": "icy-crystal",
+      "description": "Frosted glacier blue, clean white glass and crystal accents."
+    },
+    {
+      "id": "W10",
+      "category": "wishes",
+      "name": "Citrus Pop",
+      "price": 499,
+      "slug": "citrus-pop",
+      "description": "Fresh lime, tangerine and sunshine yellow for a lively new year."
+    },
+    {
+      "id": "P01",
+      "category": "proposal",
+      "name": "The Big Question",
+      "price": 999,
+      "slug": "the-big-question"
+    },
+    {
+      "id": "P02",
+      "category": "proposal",
+      "name": "Meet Me at Midnight",
+      "price": 999,
+      "slug": "meet-me-at-midnight"
+    },
+    {
+      "id": "P03",
+      "category": "proposal",
+      "name": "A Thousand Reasons",
+      "price": 999,
+      "slug": "a-thousand-reasons"
+    },
+    {
+      "id": "P04",
+      "category": "proposal",
+      "name": "Our Love Story",
+      "price": 999,
+      "slug": "our-love-story"
+    },
+    {
+      "id": "P05",
+      "category": "proposal",
+      "name": "Rose & Velvet",
+      "price": 999,
+      "slug": "rose-velvet"
+    },
+    {
+      "id": "M01",
+      "category": "wedding",
+      "name": "The Heirloom Invite",
+      "price": 1499,
+      "slug": "the-heirloom-invite"
+    },
+    {
+      "id": "M02",
+      "category": "wedding",
+      "name": "Modern Minimal",
+      "price": 1499,
+      "slug": "modern-minimal"
+    },
+    {
+      "id": "M03",
+      "category": "wedding",
+      "name": "Royal Celebration",
+      "price": 1499,
+      "slug": "royal-celebration"
+    },
+    {
+      "id": "M04",
+      "category": "wedding",
+      "name": "Garden Ceremony",
+      "price": 1499,
+      "slug": "garden-ceremony"
+    },
+    {
+      "id": "M05",
+      "category": "wedding",
+      "name": "The Sunset Vow",
+      "price": 1499,
+      "slug": "the-sunset-vow"
+    },
+    {
+      "id": "P06",
+      "category": "proposal",
+      "name": "A Promise in Bloom",
+      "price": 999,
+      "slug": "a-promise-in-bloom"
+    },
+    {
+      "id": "M06",
+      "category": "wedding",
+      "name": "The Garden Vow",
+      "price": 1499,
+      "slug": "the-garden-vow"
+    },
+    {
+      "id": "M07",
+      "category": "wedding",
+      "name": "The Royal Card",
+      "price": 1499,
+      "slug": "the-royal-card",
+      "description": "Royal Hindi-English wedding invitation with scratch-date reveal, four wedding functions, venue directions, blessings and guest RSVP."
+    },
+    {
+      "id": "M08",
+      "category": "wedding",
+      "name": "Royal Heritage Invitation",
+      "price": 1499,
+      "slug": "royal-radhika-invitation",
+      "description": "Immersive royal wedding invitation with couple and family profiles, date reveal, six photo memories, four-day itinerary, dress codes and RSVP guest pass."
+    },
+    {
+      "id": "W11",
+      "category": "wishes",
+      "name": "Moonlit Rose 2027",
+      "price": 499,
+      "slug": "moonlit-rose-2027",
+      "description": "A romantic New Year 2027 experience with a blooming rose portal, moonlit memories, a sealed love letter, music player, rose notes and shared promises."
+    }
+  ]
+}

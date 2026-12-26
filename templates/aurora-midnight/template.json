@@ -1,0 +1,9 @@
+{
+  "id": "W01",
+  "category": "wishes",
+  "name": "Aurora Midnight",
+  "description": "A deep midnight sky with electric teal auroras and silver starlight.",
+  "price": 499,
+  "slug": "aurora-midnight",
+  "demo": "index.html"
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moonlit Rose 2027 🌹🌙 Our Romantic New Year</title>
+
+  <!-- Cute Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Comfortaa:wght@500;600;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Top Rose-Gold Scroll Progress -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- Twinkling Moonlit Sky + Falling Petals + Bursts Canvas -->
+  <canvas id="moonRoseCanvas"></canvas>
+
+  <!-- Floating 15 Rose Notes Layer -->
+  <div id="floatingNotesLayer" class="floating-notes-layer" aria-hidden="true"></div>
+
+  <!-- Ambient Glowing Full Moon in Background -->
+  <div class="ambient-moon" aria-hidden="true">
+    <div class="moon-crater c1"></div>
+    <div class="moon-crater c2"></div>
+    <div class="moon-crater c3"></div>
+  </div>
+
+  <!-- ================= OPENING SCREEN: BLOOMING ROSE & MOON PORTAL ================= -->
+  <section id="openingScreen" class="opening-screen">
+    <div class="portal-card">
+      <span class="rose-pill">✦ UNDER THE 2027 MOONLIGHT ✦</span>
+
+      <div id="rosePortal" class="rose-portal" role="button" tabindex="0" aria-label="Bloom the Rose Portal">
+        <div class="petal-ring">
+          <span class="r-petal p1"></span>
+          <span class="r-petal p2"></span>
+          <span class="r-petal p3"></span>
+          <span class="r-petal p4"></span>
+          <span class="r-petal p5"></span>
+          <span class="r-petal p6"></span>
+          <span class="r-petal p7"></span>
+          <span class="r-petal p8"></span>
+        </div>
+        <div class="portal-core">
+          <span class="core-moon">🌙</span>
+          <span class="core-rose">🌹</span>
+        </div>
+      </div>
+
+      <h1 class="portal-title">Moonlit Rose <span>2027</span></h1>
+      <p class="portal-sub">Tap the blooming rose to step into our midnight garden</p>
+
+      <button id="openPortalBtn" class="rose-btn primary-rose">
+        <span>Bloom & Enter 2027</span> 🌹✨
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MAIN SCROLLABLE APP ================= -->
+  <div id="appShell" class="app-shell behind-portal">
+
+    <!-- Floating Velvet Glass Header -->
+    <header class="moon-header">
+      <div class="brand-lockup">
+        <span class="brand-emblem">🌹</span>
+        <span>Moonlit 2027</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="roseNotesBtn" class="top-chip-btn notes-chip">
+          🌹 15 Rose Notes
+        </button>
+        <button id="miniMusicBtn" class="top-chip-btn music-chip">
+          <span class="moon-disc-ico">🌙</span>
+          <span id="miniMusicLabel">Play Song</span>
+        </button>
+        <button id="moonShowerBtn" class="top-chip-btn shower-chip">
+          ✨ Moon Shower
+        </button>
+      </div>
+    </header>
+
+    <main class="garden-flow">
+
+      <!-- ===== SECTION 1: MOONLIT COUPLE LOCKET + TIMERS + ROSE FORTUNE ===== -->
+      <section id="sec-home" class="garden-section">
+        <div class="hero-layout">
+
+          <!-- Left: Glowing Crescent Moon & Rose Couple Locket -->
+          <article class="velvet-card locket-card">
+            <span class="soft-tag tag-rose">🌙 MOONLIT KEEPSAKE</span>
+
+            <div id="moonLocket" class="moon-locket" title="Tap for blooming rose petals!">
+              <div class="locket-halo"></div>
+              <div class="locket-frame">
+                <img
+                  src="couple.jpg"
+                  alt="Our Moonlit Photo"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80';"
+                />
+              </div>
+              <span class="locket-badge lb-moon">🌙</span>
+              <span class="locket-badge lb-rose">🌹</span>
+            </div>
+
+            <h2 id="coupleTitle" class="script-title">My Moon & Every Rose</h2>
+            <p id="coupleSubtitle" class="diary-line">Walking into 2027 hand-in-hand under a soft pink moon ♡</p>
+            <span class="mini-hint">✦ Tap our photo to scatter rose petals ✦</span>
+          </article>
+
+          <!-- Right Column -->
+          <div class="hero-side">
+
+            <!-- 2027 Moonlit Countdown -->
+            <article class="velvet-card countdown-card">
+              <div class="row-between">
+                <span class="soft-tag tag-gold">⏳ MIDNIGHT 2027</span>
+                <button id="celebrateBtn" class="tiny-rose-btn">Preview Midnight 🎆</button>
+              </div>
+              <p id="cdStatus" class="muted-note">Counting every moonlit second to 2027...</p>
+
+              <div class="moon-tiles">
+                <div class="m-tile">
+                  <strong id="cdDays">00</strong>
+                  <span>Days</span>
+                </div>
+                <div class="m-tile">
+                  <strong id="cdHours">00</strong>
+                  <span>Hours</span>
+                </div>
+                <div class="m-tile">
+                  <strong id="cdMins">00</strong>
+                  <span>Mins</span>
+                </div>
+                <div class="m-tile">
+                  <strong id="cdSecs">00</strong>
+                  <span>Secs</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Love Moon Phases Clock -->
+            <article class="velvet-card clock-card">
+              <div class="clock-info">
+                <span class="soft-tag tag-blush">💞 TOGETHER SINCE</span>
+                <div class="days-row">
+                  <span id="togetherDays">0</span>
+                  <small>Moonlit Days</small>
+                </div>
+                <div id="togetherClock" class="live-pill">00h : 00m : 00s</div>
+                <p id="sinceLabel" class="diary-small">Since our sweetest day in 2024 🌹</p>
+              </div>
+              <div class="moon-phase-ornament" aria-hidden="true">🌒 🌕 🌘</div>
+            </article>
+
+            <!-- Interactive Rose Petal Fortune & Mood Shower -->
+            <article class="velvet-card fortune-card">
+              <span class="soft-tag tag-rose">🌹 ROSE PETAL FORTUNE</span>
+              <div id="fortuneBox" class="fortune-box">
+                <p id="fortuneText">Tap the blooming rose below for a sweet 2027 whisper... 🌙</p>
+              </div>
+              <div class="fortune-controls">
+                <button id="pluckPetalBtn" class="rose-btn gold-rose small-btn">
+                  Pluck a Sweet Petal 🌹
+                </button>
+                <div class="mood-bar">
+                  <button class="mood-btn" data-emoji="🌹" title="Rose shower">🌹</button>
+                  <button class="mood-btn" data-emoji="🌙" title="Moon shower">🌙</button>
+                  <button class="mood-btn" data-emoji="💖" title="Heart shower">💖</button>
+                  <button class="mood-btn" data-emoji="🦋" title="Butterfly shower">🦋</button>
+                  <button class="mood-btn" data-emoji="✨" title="Sparkle shower">✨</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <div class="moon-divider" aria-hidden="true"><span>🌹</span><i></i><span>🌙</span><i></i><span>🌹</span></div>
+
+      <!-- ===== SECTION 2: 3D FLIP MOONLIT MEMORY GALLERY ===== -->
+      <section id="sec-memories" class="garden-section">
+        <div class="sec-title-wrap">
+          <span class="soft-tag tag-rose">📸 2026 ROSE ARCHIVE</span>
+          <h2>Moonlit Polaroid Memories</h2>
+          <p>Kisi bhi card par tap karo — 3D flip hoke uski handwritten note dikhegi 🌹</p>
+          <div id="memoryFilterBar" class="filter-row"></div>
+        </div>
+
+        <div id="memoriesGrid" class="memory-grid"></div>
+      </section>
+
+      <div class="moon-divider" aria-hidden="true"><span>💌</span><i></i><span>🥀</span><i></i><span>💌</span></div>
+
+      <!-- ===== SECTION 3: ROSE-WAX VELVET LOVE LETTER ===== -->
+      <section id="sec-letter" class="garden-section">
+        <div class="sec-title-wrap compact-title">
+          <span class="soft-tag tag-gold">💌 MIDNIGHT LOVE LETTER</span>
+          <h2>Sealed with a Rose for 2027</h2>
+          <p>Center wale glowing rose seal par tap karke letter kholo!</p>
+        </div>
+
+        <div class="letter-zone">
+          <div id="envelopeWrap" class="envelope-wrap">
+            <!-- Closed Velvet Envelope -->
+            <div class="velvet-envelope">
+              <div class="env-back"></div>
+              <div class="env-pocket"></div>
+              <div class="env-flap"></div>
+              <button id="roseSealBtn" class="rose-seal-btn" aria-label="Open Moonlit Letter">
+                <span>🌹</span>
+              </button>
+            </div>
+
+            <!-- Unfolded Parchment Note -->
+            <div class="moon-paper">
+              <button id="closeLetterBtn" class="paper-close" title="Fold Letter" aria-label="Fold Letter">✕</button>
+              <div class="paper-head">
+                <span>My Dearest Moon,</span>
+                <span class="paper-stamp">2027 🌹</span>
+              </div>
+              <div id="letterContent" class="paper-body"></div>
+              <div class="paper-foot">
+                <img
+                  class="paper-gif"
+                  src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif"
+                  alt="Blooming Rose Heart"
+                  onerror="this.style.display='none'"
+                />
+                <p class="paper-sign">Forever yours under every moon 🌙♡</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hug-strip">
+            <button id="hugBtn" class="rose-btn primary-rose">
+              Send a Moonlit Hug 🤗🌹
+            </button>
+            <span class="hug-counter">Hugs Sent: <strong id="hugCount">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="moon-divider" aria-hidden="true"><span>🎵</span><i></i><span>🌕</span><i></i><span>🎵</span></div>
+
+      <!-- ===== SECTION 4: MOONPHASE RECORD PLAYER ===== -->
+      <section id="sec-music" class="garden-section">
+        <div class="sec-title-wrap">
+          <span class="soft-tag tag-blush">🎵 2026 MIDNIGHT PLAYLIST</span>
+          <h2>Moonphase Music Player</h2>
+          <p>Play dabao aur moonlight ke saath humare favorite gaane suno 🎧</p>
+        </div>
+
+        <div class="music-layout">
+          <div class="velvet-card turntable-card">
+            <div class="turntable-stage">
+              <div id="moonRecord" class="moon-record">
+                <div class="record-rings"></div>
+                <img
+                  src="couple.jpg"
+                  alt="Record Cover"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=400&q=80';"
+                />
+                <div class="record-pin"></div>
+              </div>
+              <div id="goldEq" class="gold-eq">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="track-now">
+              <h3 id="nowPlayingTitle">Select a Song</h3>
+              <p id="nowPlayingArtist">Tap Play to start our moonlit playlist</p>
+              <small id="audioError" class="audio-err hidden"></small>
+            </div>
+
+            <div class="time-slider-row">
+              <span id="currentTimeEl">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" />
+              <span id="durationEl">0:00</span>
+            </div>
+
+            <div class="player-btns">
+              <button id="prevTrackBtn" class="p-btn" title="Previous">⏮</button>
+              <button id="playPauseBtn" class="p-btn p-main" title="Play / Pause">▶</button>
+              <button id="nextTrackBtn" class="p-btn" title="Next">⏭</button>
+            </div>
+          </div>
+
+          <div class="velvet-card list-card">
+            <div class="list-head">
+              <h3>Playlists 🌙</h3>
+              <div id="playlistTabs" class="filter-row left-row"></div>
+            </div>
+            <ul id="trackList" class="song-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="moon-divider" aria-hidden="true"><span>🌹</span><i></i><span>✨</span><i></i><span>🌹</span></div>
+
+      <!-- ===== SECTION 5: ENCHANTED GLASS ROSE DOME (2027 BUCKET LIST) ===== -->
+      <section id="sec-promises" class="garden-section">
+        <div class="sec-title-wrap">
+          <span class="soft-tag tag-gold">🌹 2027 ENCHANTED ROSE DOME</span>
+          <h2>Our 2027 Romantic Promises</h2>
+          <p>Har wish complete karne par crystal dome ke andar ek glowing rose khilega ✨</p>
+        </div>
+
+        <div class="dome-layout">
+          <!-- Enchanted Glass Cloche -->
+          <div class="velvet-card dome-visual-card">
+            <div class="glass-cloche">
+              <div class="cloche-knob"></div>
+              <div class="cloche-dome">
+                <div id="roseDomeGarden" class="dome-roses"></div>
+                <div class="cloche-shine"></div>
+              </div>
+              <div class="cloche-base">2027 Garden ♡</div>
+            </div>
+            <p id="domeCaption" class="dome-caption">0 Roses Bloomed 🌹</p>
+          </div>
+
+          <!-- Promise List -->
+          <div class="velvet-card promise-list-card">
+            <div class="prog-row">
+              <div class="prog-bar"><div id="promiseBarFill" class="prog-fill"></div></div>
+              <span id="promiseProgress" class="soft-tag tag-rose">0 / 0 Done</span>
+            </div>
+
+            <form id="promiseForm" class="promise-form">
+              <input id="promiseInput" type="text" placeholder="Write a romantic 2027 promise..." maxlength="80" required />
+              <button type="submit" class="rose-btn primary-rose small-btn">Plant 🌹</button>
+            </form>
+
+            <ul id="promiseList" class="promise-items"></ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Dock -->
+    <nav class="moon-dock" aria-label="Main Navigation">
+      <button class="dock-btn active" data-target="sec-home"><span>🌙</span><b>Home</b></button>
+      <button class="dock-btn" data-target="sec-memories"><span>📸</span><b>Memories</b></button>
+      <button class="dock-btn" data-target="sec-letter"><span>💌</span><b>Letter</b></button>
+      <button class="dock-btn" data-target="sec-music"><span>🎵</span><b>Music</b></button>
+      <button class="dock-btn" data-target="sec-promises"><span>🌹</span><b>2027</b></button>
+    </nav>
+
+    <!-- Interactive Cute Rose-Crown Kitty Buddy -->
+    <div class="kitty-widget">
+      <div id="kittyBubble" class="kitty-bubble">Tap me for rose magic! 🌹🌙</div>
+      <button id="kittyBtn" class="kitty-btn" aria-label="Pet cute rose moon kitty" title="Pet me!">
+        <span class="kitty-rose-crown">🌹</span>
+        <span class="k-ear left"></span>
+        <span class="k-ear right"></span>
+        <span class="k-face">
+          <span class="k-eye left"></span>
+          <span class="k-eye right"></span>
+          <span class="k-blush left"></span>
+          <span class="k-blush right"></span>
+          <span class="k-mouth"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= ROMANTIC HUG GIF MODAL ================= -->
+  <div id="hugModal" class="hug-modal hidden" role="dialog" aria-modal="true">
+    <div class="hug-modal-box">
+      <button id="hugModalClose" class="paper-close" aria-label="Close">✕</button>
+      <span class="soft-tag tag-rose">🤗 MOONLIT WARM HUG DELIVERED!</span>
+
+      <div class="hug-gif-frame">
+        <img id="hugGifImg" src="https://media.giphy.com/media/u9BxQbM5bxvwY/giphy.gif" alt="Cute Romantic Hug GIF" />
+
+        <!-- Pure CSS Animated Hugging Moon-Bunnies Fallback -->
+        <div id="hugFallback" class="bunnies-fallback hidden" aria-hidden="true">
+          <span class="bf-heart h1">🌹</span>
+          <span class="bf-heart h2">💖</span>
+          <span class="bf-heart h3">🌙</span>
+          <div class="hug-bunnies">
+            <div class="hb-char hb-rose">
+              <span class="hb-ear l"></span><span class="hb-ear r"></span>
+              <span class="hb-eye l"></span><span class="hb-eye r"></span>
+              <span class="hb-blush l"></span><span class="hb-blush r"></span>
+            </div>
+            <div class="hb-char hb-moon">
+              <span class="hb-ear l"></span><span class="hb-ear r"></span>
+              <span class="hb-eye l"></span><span class="hb-eye r"></span>
+              <span class="hb-blush l"></span><span class="hb-blush r"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Wrapped in Roses & Moonlight ♡</h3>
+      <p class="hug-sub">Total warm hugs sent: <strong id="hugModalCount">1</strong></p>
+      <button id="hugAgainBtn" class="rose-btn gold-rose">Hug Again 🌹💞</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "W02",
+  "category": "wishes",
+  "name": "Champagne Noir",
+  "description": "Black-tie celebration with champagne gold, ivory glass and warm lights.",
+  "price": 499,
+  "slug": "champagne-noir",
+  "demo": "index.html"
+}
