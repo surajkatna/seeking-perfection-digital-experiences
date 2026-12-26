@@ -2,7 +2,9 @@
   "id": "W12",
   "category": "wishes",
   "name": "Sakura Love Café 2027",
+  "price": 499,
   "slug": "sakura-love-cafe-2027",
-  "description": "A kawaii strawberry bakery date with sweet notes, gachapon surprises and shared promises.",
-  "price": 499
+  "description": "A playful pastel New Year 2027 café experience with sliding bakery doors, sakura sprinkles, gachapon surprises, a couple photo booth, a cake-and-letter reveal and shared promises.",
+  "preview": "index.html",
+  "responsive": true
 }

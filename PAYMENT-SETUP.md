@@ -6,7 +6,7 @@ This package adds a Cashfree **sandbox-first** payment integration, server-side 
 
 - Deploy this folder to Netlify with publish directory `.` (the root contains `index.html`).
 - Set `PUBLIC_SITE_URL` later to the exact deployed HTTPS URL, without a trailing slash.
-- Replace the business identity/contact placeholders in `pages/contact.html`, `pages/privacy.html`, `pages/refund-policy.html`, and `pages/terms.html` with accurate operator details before submitting the site for Cashfree review. The support email currently used is `hello@seekingperfection.in`; confirm that it is monitored.
+- Public Contact, Privacy, Refund & Cancellation, and Terms pages have been populated with the operator/contact details supplied for this build. Verify that both listed email addresses and the WhatsApp number are monitored and that the policies match your actual fulfilment and data practices before submitting for merchant review.
 - Do not claim a phone number, legal entity, address, GSTIN, or registration that you do not have.
 
 ## 2. Apply the Supabase migration

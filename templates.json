@@ -5,7 +5,7 @@
     "currency": "INR",
     "categories": {
       "wishes": {
-        "count": 13,
+        "count": 11,
         "price": 499
       },
       "proposal": {
@@ -17,7 +17,7 @@
         "price": 1499
       }
     },
-    "templateCount": 27
+    "templateCount": 25
   },
   "templates": [
     {
@@ -207,22 +207,6 @@
       "price": 499,
       "slug": "moonlit-rose-2027",
       "description": "A romantic New Year 2027 experience with a blooming rose portal, moonlit memories, a sealed love letter, music player, rose notes and shared promises."
-    },
-    {
-      "id": "W12",
-      "category": "wishes",
-      "name": "Sakura Love Café 2027",
-      "price": 499,
-      "slug": "sakura-love-cafe-2027",
-      "description": "A kawaii strawberry bakery date with sweet notes, gachapon surprises and shared promises."
-    },
-    {
-      "id": "W13",
-      "category": "wishes",
-      "name": "US Wrapped 2027",
-      "price": 499,
-      "slug": "us-wrapped-2027",
-      "description": "A playful couple year-in-review with quizzes, photo memories, lucky charms and a New Year finale."
     }
   ]
 }
