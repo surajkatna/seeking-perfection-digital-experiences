@@ -1199,3 +1199,9 @@ body.sp-modal-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.sp-performance-canvas{display:none!important}}
 @media(max-width:720px){.sp-performance-canvas{opacity:.48}}
+
+
+/* FINAL OVERRIDE: all section-to-section and scroll-triggered transitions disabled */
+.sp-romance-transition,.sp-scroll-romance,.sp-silk-transition,[class*="sp-romance-transition"],[class*="sp-scroll-romance"],[class*="sp-silk-transition"]{display:none!important;visibility:hidden!important;opacity:0!important;animation:none!important;pointer-events:none!important}
+.section-heading,.experience-card,.arch-card,.steps article,.price-card,.closing>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.reveal-in{opacity:1!important;transform:none!important;animation:none!important}

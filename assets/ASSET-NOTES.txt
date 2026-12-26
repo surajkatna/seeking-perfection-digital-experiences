@@ -1,0 +1,7 @@
+KEEP THESE THREE ORIGINAL IMAGE FILES IN THIS FOLDER:
+- Heroimage.png          -> homepage hero background
+- specialbackground.png  -> Our Experiences scene background
+- 4steps.png             -> How It Works artwork
+
+They are supplied by the project owner and are intentionally not replaced with stock images.
+The ZIP update preserves the assets folder and references these exact filenames.

@@ -48,17 +48,7 @@
   }, { passive: true });
   updateScroll();
 
-  // Lightweight reveal choreography for sections as they enter the viewport.
-  const revealItems = document.querySelectorAll('.section-heading, .experience-card, .arch-card, .steps article, .price-card, .closing > *');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-in');
-        revealObserver.unobserve(entry.target);
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach(item => revealObserver.observe(item));
-  } else revealItems.forEach(item => item.classList.add('reveal-in'));
+  // Section reveal/scroll transition effects intentionally removed.
 
   // Ambient glowing particles inside the hero only (keeps the rest of the page light).
   const hero = document.querySelector('.reference-hero');
