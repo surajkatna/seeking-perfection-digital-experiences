@@ -11,7 +11,9 @@ let catalog={
  {name:'Ruby Celebration',slug:'ruby-celebration',tag:'A ruby-red night with rose velvet and candle gold.'},
  {name:'Icy Crystal',slug:'icy-crystal',tag:'Frosted glacier blue, clean white glass and crystal accents.'},
  {name:'Citrus Pop',slug:'citrus-pop',tag:'Fresh lime, tangerine and sunshine yellow for a lively new year.'},
- {name:'Moonlit Rose 2027',slug:'moonlit-rose-2027',tag:'A moonlit New Year love story with memories, a sealed letter, music and shared promises.'}
+  {name:'Moonlit Rose 2027',slug:'moonlit-rose-2027',tag:'A moonlit New Year love story with memories, a sealed letter, music and shared promises.'},
+ {name:'Sakura Love Café 2027',slug:'sakura-love-cafe-2027',tag:'A kawaii strawberry bakery date with sweet notes, gachapon surprises and shared promises.'},
+ {name:'US Wrapped 2027',slug:'us-wrapped-2027',tag:'A playful couple year-in-review with quizzes, photo memories, lucky charms and a New Year finale.'}
  ]},
  proposal:{label:'Proposal',price:999,templates:[
  {name:'The Big Question',slug:'the-big-question',tag:'One question. A lifetime.'},
@@ -110,6 +112,25 @@ const templateSchemas={
    {id:'letterParagraphs',label:'Cake-box love letter (one paragraph per line)',type:'textarea',placeholder:'Write your personal New Year letter. Use a new line for each paragraph.',required:true},
    {id:'defaultOrders',label:'Our 2027 promises (one per line)',type:'textarea',placeholder:'Try a new café together…\nWatch the first sunrise of 2027…',required:true},
    {id:'twinsLines',label:'Mochi twins messages (one per line)',type:'textarea',placeholder:'Add cute hints and messages for the visitor.',required:false}
+  ]
+ },
+ 'us-wrapped-2027':{
+  names:['Your name','Their name'],date:'New Year celebration date',dob:true,secret:true,maxPhotos:5,allowSong:true,
+  extra:[
+   {id:'wrapped-tagline',label:'Couple headline',type:'text',placeholder:'Our 2026 Wrapped — starring us',required:true},
+   {id:'wrapped-intro',label:'Opening message',type:'textarea',placeholder:'A little recap of our favourite year together…',required:true},
+   {id:'wrapped-quiz-1',label:'Quiz 1 — question and correct answer',type:'textarea',placeholder:'Question | Option 1 | Option 2 | Option 3 | Correct option number (1-3)',required:true},
+   {id:'wrapped-quiz-2',label:'Quiz 2 — question and correct answer',type:'textarea',placeholder:'Question | Option 1 | Option 2 | Option 3 | Correct option number (1-3)',required:true},
+   {id:'wrapped-quiz-3',label:'Quiz 3 — question and correct answer',type:'textarea',placeholder:'Question | Option 1 | Option 2 | Option 3 | Correct option number (1-3)',required:true},
+   ...Array.from({length:5},(_,i)=>[
+    {id:`wrapped-memory-${i+1}-date`,label:`Memory ${i+1} — date`,type:'text',placeholder:'e.g. February 2026',required:i===0},
+    {id:`wrapped-memory-${i+1}-title`,label:`Memory ${i+1} — title`,type:'text',placeholder:'Our favourite day',required:i===0},
+    {id:`wrapped-memory-${i+1}-note`,label:`Memory ${i+1} — story`,type:'textarea',placeholder:'What made this moment special?',required:i===0}
+   ]).flat(),
+   {id:'wrapped-charm-1',label:'Lucky charm 1 — title and message',type:'textarea',placeholder:'Charm title | Description | Lucky date',required:false},
+   {id:'wrapped-charm-2',label:'Lucky charm 2 — title and message',type:'textarea',placeholder:'Charm title | Description | Lucky date',required:false},
+   {id:'wrapped-charm-3',label:'Lucky charm 3 — title and message',type:'textarea',placeholder:'Charm title | Description | Lucky date',required:false},
+   {id:'wrapped-final-message',label:'Final New Year message',type:'textarea',placeholder:'Your heartfelt message to close the experience…',required:true}
   ]
  },
  'moonlit-rose-2027':{

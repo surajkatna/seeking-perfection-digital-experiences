@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>US WRAPPED 2027 🕹️💖 Interactive Love Arcade</title>
+
+  <!-- Retro Cute Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Desktop Backdrop -->
+  <div class="desktop-glow" aria-hidden="true"></div>
+
+  <!-- Mobile-First App Shell -->
+  <div id="appFrame" class="app-frame">
+
+    <!-- Global Celebration Confetti Layer -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Top Stories Progress Bars + Mini Music Bar -->
+    <header class="story-hud">
+      <div id="storyBars" class="story-bars" aria-label="Chapter progress"></div>
+
+      <div class="hud-row">
+        <div class="hud-brand">
+          <span class="pixel-heart">♥</span>
+          <span>US.2027</span>
+        </div>
+
+        <div class="hud-audio">
+          <button id="audioToggleBtn" class="hud-pill" title="Play / Pause Music">
+            <span id="audioIcon">▶</span>
+            <span id="audioTrackName">Play Song</span>
+          </button>
+          <button id="audioNextBtn" class="hud-icon-btn" title="Next Song">⏭</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 8 INTERACTIVE FULL-SCREEN CHAPTERS ================= -->
+    <main id="slidesViewport" class="slides-viewport">
+
+      <!-- SLIDE 1: ARCADE START SCREEN -->
+      <section class="story-slide active" data-slide="0">
+        <div class="slide-body center-stack">
+          <span class="pixel-badge">INSERT LOVE COIN • 2027</span>
+
+          <div id="startAvatar" class="pixel-avatar-wrap">
+            <img
+              src="couple.jpg"
+              alt="Us Together"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80';"
+            />
+            <span class="lvl-tag">LVL 2027</span>
+          </div>
+
+          <h1 class="arcade-title">US WRAPPED<br /><span>2026 → 2027</span></h1>
+          <p class="slide-sub">
+            Ek chhota sa cute interactive game, quiz, swipe album & fireworks night — sirf hum dono ke liye!
+          </p>
+
+          <button id="startQuestBtn" class="arcade-btn btn-pink pulse">
+            ▶ PRESS START
+          </button>
+          <p class="tiny-tip">🎧 Tip: Upar se apna favorite song play kar lo!</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 2026 VIBE WRAPPED (TAP-TO-POP STATS) -->
+      <section class="story-slide" data-slide="1">
+        <div class="slide-body">
+          <span class="pixel-badge badge-mint">2026 RECAP STATS</span>
+          <h2 class="slide-title">Our Year in Cute Numbers</h2>
+          <p class="slide-sub">Har card par tap karo uska secret sticker pop karne ke liye ✨</p>
+
+          <div class="stats-grid">
+            <button class="stat-card sc-pink" data-pop="😂💖">
+              <span class="stat-emoji">😂</span>
+              <strong class="stat-num" data-target="1480">0</strong>
+              <small>Silly Laughs Shared</small>
+            </button>
+
+            <button class="stat-card sc-mint" data-pop="🌙✨">
+              <span class="stat-emoji">🌙</span>
+              <strong class="stat-num" data-target="312">0</strong>
+              <small>Late Night Talks</small>
+            </button>
+
+            <button class="stat-card sc-gold" data-pop="🤗💗">
+              <span class="stat-emoji">🤗</span>
+              <strong class="stat-num" data-target="999">0</strong>
+              <small>Warm Hugs (Countless)</small>
+            </button>
+
+            <button class="stat-card sc-sky" data-pop="📸🎀">
+              <span class="stat-emoji">📸</span>
+              <strong class="stat-num" data-target="100">0</strong>
+              <small>% Cutest Couple</small>
+            </button>
+          </div>
+
+          <div class="vibe-banner">
+            <span class="vibe-chip">🏆 TOP VIBE OF 2026</span>
+            <strong>Cozy Chaos & Pure Comfort ♡</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PLAYABLE MINI-GAME — CATCH 2027 HEARTS! -->
+      <section class="story-slide" data-slide="2">
+        <div class="slide-body game-stack">
+          <div class="game-top-bar">
+            <span class="pixel-badge badge-gold">MINI-GAME</span>
+            <div class="game-scores">
+              <span>♥ <b id="gameScore">0</b></span>
+              <span>⏱ <b id="gameTimer">15</b>s</span>
+            </div>
+          </div>
+
+          <h2 class="slide-title compact">Catch the 2027 Love!</h2>
+          <p class="slide-sub compact">Basket ko finger/mouse se drag karo — 💖 & ⭐ pakdo, ⛈️ se bacho!</p>
+
+          <div class="game-canvas-box">
+            <canvas id="heartGameCanvas" width="360" height="360"></canvas>
+
+            <div id="gameOverlay" class="game-overlay">
+              <span class="ov-emoji">🧺💖</span>
+              <h3 id="gameOverlayTitle">Ready to Catch Love?</h3>
+              <p id="gameOverlayMsg">15 seconds me jitne zyada hearts catch kar sako karo!</p>
+              <button id="startGameBtn" class="arcade-btn btn-mint">START GAME ▶</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: INTERACTIVE CUTE COUPLE QUIZ -->
+      <section class="story-slide" data-slide="3">
+        <div class="slide-body">
+          <div class="quiz-top">
+            <span class="pixel-badge badge-sky">COUPLE QUIZ</span>
+            <span class="quiz-counter">Q <b id="quizNum">1</b>/3 • Score: <b id="quizScore">0</b></span>
+          </div>
+
+          <h2 id="quizQuestion" class="slide-title">Question loading...</h2>
+          <div id="quizOptions" class="quiz-options"></div>
+
+          <div id="quizFeedback" class="quiz-feedback hidden">
+            <p id="quizFeedbackText"></p>
+            <button id="quizNextBtn" class="arcade-btn btn-gold small">Next Question →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: SWIPEABLE 2026 MEMORY CARD DECK -->
+      <section class="story-slide" data-slide="4">
+        <div class="slide-body swipe-stack">
+          <span class="pixel-badge badge-pink">SWIPE ALBUM</span>
+          <h2 class="slide-title compact">Swipe Our 2026 Moments</h2>
+          <p class="slide-sub compact">Card ko left ya right drag/swipe karo — ya niche buttons dabao!</p>
+
+          <div id="swipeDeck" class="swipe-deck"></div>
+
+          <div class="swipe-controls">
+            <button id="swipeBackBtn" class="circle-action" title="Bring Back">↺</button>
+            <button id="swipeLikeBtn" class="circle-action like-btn" title="Love & Next">💖</button>
+            <button id="swipeSkipBtn" class="circle-action" title="Next Card">→</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 2027 MYSTERY CHARM ORACLE (PICK 1 OF 3) -->
+      <section class="story-slide" data-slide="5">
+        <div class="slide-body">
+          <span class="pixel-badge badge-gold">2027 ORACLE</span>
+          <h2 class="slide-title">Pick Your 2027 Love Charm</h2>
+          <p class="slide-sub">Teen glowing charms me se apna lucky charm tap karo ✨</p>
+
+          <div id="oracleGrid" class="oracle-grid">
+            <button class="charm-card" data-charm="0">
+              <div class="charm-inner">
+                <div class="charm-front"><span>🌙</span><b>Moon</b></div>
+                <div class="charm-back"><span>🌙</span><small>Dreamy</small></div>
+              </div>
+            </button>
+            <button class="charm-card" data-charm="1">
+              <div class="charm-inner">
+                <div class="charm-front"><span>☀️</span><b>Sun</b></div>
+                <div class="charm-back"><span>☀️</span><small>Radiant</small></div>
+              </div>
+            </button>
+            <button class="charm-card" data-charm="2">
+              <div class="charm-inner">
+                <div class="charm-front"><span>💘</span><b>Heart</b></div>
+                <div class="charm-back"><span>💘</span><small>Forever</small></div>
+              </div>
+            </button>
+          </div>
+
+          <div id="oracleResult" class="oracle-result">
+            <strong id="oracleTitle">Tap any charm above!</strong>
+            <p id="oracleDesc">2027 me aap dono ke liye kya cute destiny likhi hai, abhi pata chalega 🔮</p>
+            <span id="oracleLucky" class="oracle-tag hidden"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: INTERACTIVE MIDNIGHT FIREWORKS PAINTER -->
+      <section class="story-slide" data-slide="6">
+        <div class="slide-body sky-stack">
+          <span class="pixel-badge badge-mint">MIDNIGHT SKY</span>
+          <h2 class="slide-title compact">Paint the 2027 Fireworks!</h2>
+          <p class="slide-sub compact">Sky par kahin bhi tap karo colorful heart fireworks launch karne ke liye 🎆</p>
+
+          <div class="sky-painter-box">
+            <canvas id="fireworkCanvas"></canvas>
+            <div id="skyWishBanner" class="sky-wish-banner">Happy New Year 2027 ♡</div>
+            <span class="sky-tap-cue">✦ Tap anywhere in the sky ✦</span>
+          </div>
+
+          <form id="skyWishForm" class="sky-wish-form">
+            <input id="skyWishInput" type="text" placeholder="Write your 2027 sky wish..." maxlength="36" />
+            <button type="submit" class="arcade-btn btn-gold small">Glow ✨</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: OFFICIAL 2027 CUTIES PASSPORT & FINAL NOTE -->
+      <section class="story-slide" data-slide="7">
+        <div class="slide-body">
+          <span class="pixel-badge badge-pink">OFFICIAL 2027 CARD</span>
+
+          <div class="passport-card">
+            <div class="passport-head">
+              <img
+                src="couple.jpg"
+                alt="Couple"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80';"
+              />
+              <div>
+                <span class="pass-tag">CERTIFIED CUTIES • 2027</span>
+                <h2 class="pass-names">You & Me, Forever</h2>
+                <p id="passRank" class="pass-rank">Rank: Soulmate Legend S+</p>
+              </div>
+            </div>
+
+            <div class="passport-stats">
+              <div><small>Hearts Caught</small><strong id="finalGameScore">0</strong></div>
+              <div><small>Quiz Score</small><strong id="finalQuizScore">0/3</strong></div>
+              <div><small>2027 Charm</small><strong id="finalCharm">✨ Secret</strong></div>
+            </div>
+
+            <div class="passport-note-box">
+              <p id="finalNoteText"></p>
+            </div>
+
+            <div class="passport-actions">
+              <button id="celebrateFinalBtn" class="arcade-btn btn-pink small">🎆 Party Pop!</button>
+              <button id="restartStoryBtn" class="arcade-btn btn-mint small">↺ Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Thumb-Friendly Mobile Bottom Navigation Bar -->
+    <footer class="story-footer">
+      <button id="prevSlideBtn" class="nav-pill" disabled>← Back</button>
+      <span id="chapterCounter" class="chapter-idx">1 / 8</span>
+      <button id="nextSlideBtn" class="nav-pill nav-next">Next →</button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -42,42 +42,42 @@ const CONFIG = {
       date: "Feb 2026",
       mood: "Sweet 🍓",
       title: "Our Cozy Café Date",
-      img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80)",
       note: "Garam coffee, sweet desserts aur humari non-stop baatein — ekdum movie scene wali feeling!"
     },
     {
       date: "Apr 2026",
       mood: "Sakura 🌸",
       title: "Spring Blossoms & Smiles",
-      img: "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=80)",
       note: "Pink flowers ke niche tumhari wo pyari muskaan dekh kar 2026 ka sabse cute memory ban gaya."
     },
     {
       date: "Jun 2026",
       mood: "Giggles 🎀",
       title: "Ice Cream & Evening Walk",
-      img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80)",
       note: "Bina kisi tension ke haath pakad kar chalna aur silly jokes par hasna — pure happiness!"
     },
     {
       date: "Aug 2026",
       mood: "Warmth ☕",
       title: "Rainy Day Comfort",
-      img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80)",
       note: "Baahar baarish aur andar humara cozy corner — duniya ki sabse sukoon bhari jagah."
     },
     {
       date: "Oct 2026",
       mood: "Sparkle ✨",
       title: "Festive Treats & Lights",
-      img: "https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=900&q=80)",
       note: "Sweets, lights aur tumhara saath — har celebration tumhare bina adhoora lagta hai."
     },
     {
       date: "Dec 2026",
       mood: "Forever 💖",
       title: "Sweetest Wrap to 2026",
-      img: "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=900&q=80)",
       note: "Thank you 2026 ko itna sweet banane ke liye — ab 2027 me aur bhi cute chapters likhne hain!"
     }
   ],
@@ -90,9 +90,9 @@ const CONFIG = {
   ],
 
   hugGifs: [
-    "https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif",
-    "https://media.giphy.com/media/ZBQhoZC0nqknSviPqT/giphy.gif",
-    "https://media.giphy.com/media/3M4NpbLCTxBqU/giphy.gif"
+    "[https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif](https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif)",
+    "[https://media.giphy.com/media/ZBQhoZC0nqknSviPqT/giphy.gif](https://media.giphy.com/media/ZBQhoZC0nqknSviPqT/giphy.gif)",
+    "[https://media.giphy.com/media/3M4NpbLCTxBqU/giphy.gif](https://media.giphy.com/media/3M4NpbLCTxBqU/giphy.gif)"
   ],
 
   twinsLines: [
@@ -104,8 +104,13 @@ const CONFIG = {
     "Happy New Year 2027 cuties! 🍡💖"
   ],
 
-  /* Add licensed audio files to this template's songs/ folder and list them here. */
-  songs: [],
+  /* Exact 4 Songs from your zip folder */
+  songs: [
+    { title: "Perfect", artist: "Ed Sheeran", src: "songs/Ed Sheeran  Perfect.m4a" },
+    { title: "Kesariya", artist: "Arijit Singh • Brahmāstra", src: "songs/Kesariya  Brahmstra  Ranbir Kapoor, Alia Bhatt  Pr.m4a" },
+    { title: "Tera Ban Jaunga", artist: "Akhil Sachdeva & Tulsi Kumar", src: "songs/LYRICAL Tera Ban Jaunga  Kabir Singh  Shahid K, Ki.m4a" },
+    { title: "Raataan Lambiyan", artist: "Jubin Nautiyal & Asees Kaur", src: "songs/Raataan Lambiyan  Lyric Video  Shershaah  Sidharth.m4a" }
+  ],
 
   defaultOrders: [
     { text: "Try a cute new bakery & share strawberry pastries 🍓", done: false },
@@ -114,47 +119,6 @@ const CONFIG = {
     { text: "Always stay sweet & kind to each other ♡", done: true }
   ]
 };
-
-/*
- * Personalization bridge: the paid-gift renderer should inject the verified
- * gift_payload as window.SP_GIFT_DATA before this script loads. The order form
- * stores all Sakura-specific answers in templateDetails using these same keys.
- */
-function applySakuraGiftData(data) {
-  if (!data || typeof data !== "object") return;
-  const d = data.templateDetails || data;
-  const lines = (value) => String(value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  if (data.senderName) CONFIG.senderName = data.senderName;
-  if (data.recipientName) CONFIG.recipientName = data.recipientName;
-  if (data.message) CONFIG.coupleSub = data.message;
-  if (d.coupleTitle) CONFIG.coupleTitle = d.coupleTitle;
-  if (d.coupleSub) CONFIG.coupleSub = d.coupleSub;
-  if (d.relationshipStart) CONFIG.relationshipStart = `${d.relationshipStart}T00:00:00`;
-  if (d.newYearTarget) CONFIG.newYearTarget = d.newYearTarget;
-  if (d.sweetNotes15) CONFIG.sweetNotes15 = lines(d.sweetNotes15).slice(0, 15);
-  if (d.gachaPrizes) {
-    const prizes = lines(d.gachaPrizes).map((row) => {
-      const [title, ...rest] = row.split("|");
-      return { title: title.trim(), desc: rest.join("|").trim() };
-    }).filter(x => x.title);
-    if (prizes.length) CONFIG.gachaPrizes = prizes;
-  }
-  const memoryRows = Array.from({ length: 6 }, (_, i) => {
-    const n = i + 1;
-    return {
-      date: d[`memory-${n}-date`] || CONFIG.memories[i]?.date || "",
-      mood: d[`memory-${n}-mood`] || CONFIG.memories[i]?.mood || "",
-      title: d[`memory-${n}-title`] || CONFIG.memories[i]?.title || "",
-      note: d[`memory-${n}-note`] || CONFIG.memories[i]?.note || "",
-      img: CONFIG.memories[i]?.img || ""
-    };
-  });
-  if (memoryRows.some(x => d[`memory-${memoryRows.indexOf(x)+1}-title`] || d[`memory-${memoryRows.indexOf(x)+1}-note`])) CONFIG.memories = memoryRows;
-  if (d.letterParagraphs) CONFIG.letterParagraphs = lines(d.letterParagraphs);
-  if (d.defaultOrders) CONFIG.defaultOrders = lines(d.defaultOrders).map((text, i) => ({ text, done: i === 0 }));
-  if (d.twinsLines) CONFIG.twinsLines = lines(d.twinsLines);
-}
-applySakuraGiftData(window.SP_GIFT_DATA);
 
 /* 100% Copy-Paste Safe HTML Escaper */
 function escapeHtml(str) {
@@ -170,13 +134,19 @@ const canvas = document.getElementById("cafeCanvas");
 const ctx = canvas.getContext("2d");
 let sakuraPetals = [];
 let bursts = [];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let canvasFrame = 0;
 
 const SWEET_COLORS = ["#ff80a8", "#98dbb5", "#f7c38a", "#cbb5ff", "#e64978", "#ffe08a"];
 
 function initCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  sakuraPetals = Array.from({ length: 18 }, () => ({
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  canvas.style.width = `${window.innerWidth}px`;
+  canvas.style.height = `${window.innerHeight}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sakuraPetals = Array.from({ length: reduceMotion ? 0 : 12 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
     size: 5 + Math.random() * 5,
@@ -186,7 +156,11 @@ function initCanvas() {
     vr: (Math.random() - 0.5) * 1.4
   }));
 }
-window.addEventListener("resize", initCanvas);
+window.addEventListener("resize", initCanvas, { passive: true });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { cancelAnimationFrame(canvasFrame); canvasFrame = 0; }
+  else if (!reduceMotion && !canvasFrame) canvasFrame = requestAnimationFrame(animateCanvas);
+});
 initCanvas();
 
 function burstSprinkles(count = 65, ox = window.innerWidth / 2, oy = window.innerHeight / 2) {
@@ -221,7 +195,9 @@ function drawHeart(x, y, s, color) {
 }
 
 function animateCanvas() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  canvasFrame = 0;
+  if (document.hidden || reduceMotion) return;
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
   /* Ambient Sakura Petals */
   ctx.globalAlpha = 0.5;
@@ -264,9 +240,9 @@ function animateCanvas() {
     }
   }
   ctx.globalAlpha = 1;
-  requestAnimationFrame(animateCanvas);
+  canvasFrame = requestAnimationFrame(animateCanvas);
 }
-animateCanvas();
+if (!reduceMotion) animateCanvas();
 
 function rainTreats(emoji, count = 14) {
   for (let i = 0; i < count; i++) {
@@ -302,9 +278,6 @@ const cafeShell = document.getElementById("cafeShell");
 
 document.getElementById("coupleTitle").textContent = CONFIG.coupleTitle;
 document.getElementById("coupleSub").textContent = CONFIG.coupleSub;
-if (CONFIG.senderName || CONFIG.recipientName) {
-  document.title = `${CONFIG.senderName || "Our"} & ${CONFIG.recipientName || "You"} — Sakura Love Café 2027`;
-}
 
 let cafeOpened = false;
 
