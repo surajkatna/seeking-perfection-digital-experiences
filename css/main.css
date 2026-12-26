@@ -1188,3 +1188,14 @@ body.sp-modal-open{overflow:hidden}
   .pricing .category-price-grid .price-card h3{font-size:clamp(21px,3vw,27px)!important}
   .pricing .category-price-grid .price-card li{font-size:10px!important}
 }
+
+
+/* Lightweight hero canvas only — section transition effects removed. */
+.hero{isolation:isolate}
+.sp-performance-canvas{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;width:100%;height:100%;pointer-events:none!important;
+  opacity:.78;contain:strict;
+}
+@media(prefers-reduced-motion:reduce){.sp-performance-canvas{display:none!important}}
+@media(max-width:720px){.sp-performance-canvas{opacity:.48}}
